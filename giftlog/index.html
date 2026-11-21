@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gift Log: Concept Mockup</title>
+<meta name="description" content="Interactive concept mockup of Gift Log, a household gift planner with surprises kept safe.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a3203a'/%3E%3Crect x='8' y='13' width='16' height='11' rx='2' fill='%23fff'/%3E%3Crect x='15' y='13' width='2' height='11' fill='%23a3203a'/%3E%3Cpath d='M16 13c-4-6-8-2-4 0zM16 13c4-6 8-2 4 0z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f6efe2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16110e" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --page-bg:#f6efe2; --page-ink:#2a1f1a; --page-muted:#6a5b50; --page-rule:#e2d5bf; --page-card:#fffaf0; --page-accent:#a3203a;
+  color-scheme: light dark;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+  --serif: "New York", ui-serif, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --page-bg:#16110e; --page-ink:#f5e9da; --page-muted:#b9a898; --page-rule:#34292299; --page-card:#211a15; --page-accent:#f08a9b; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page-bg);color:var(--page-ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--page-accent)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--page-accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--page-card);padding:8px 12px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+.banner{background:var(--page-ink);color:var(--page-bg);text-align:center;font-size:.85rem;padding:8px 16px}
+
+.wrap{max-width:1120px;margin-inline:auto;padding:24px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'intro' 'stage' 'feats';gap:28px}
+.wrap>*{min-width:0}
+.intro{grid-area:intro}.stage{grid-area:stage;display:flex;justify-content:center}.featsec{grid-area:feats}
+.intro h1{font:600 clamp(2.2rem,5.5vw,3.4rem)/1.02 var(--serif);margin:0 0 10px;letter-spacing:-.02em}
+.intro p.lead{font-size:1.1rem;margin:0 0 16px;max-width:46ch}
+.scenes{display:flex;gap:8px;overflow-x:auto;padding:0 16px 6px;margin:0 -16px;scrollbar-width:thin}
+.scenes button{flex:none;border:1px solid var(--page-rule);background:var(--page-card);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}
+.scenes button[aria-current="true"]{background:var(--page-ink);color:var(--page-bg);border-color:var(--page-ink)}
+.note{background:var(--page-card);border:1px solid var(--page-rule);border-radius:14px;padding:14px 16px;margin-top:14px}
+.note h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--page-muted);margin:0 0 4px}
+.note p{margin:0}
+.feats{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.95rem}
+.feats li{display:flex;gap:10px}
+.feats li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--page-accent);margin-top:.5em}
+.feats small{color:var(--page-muted)}
+.fine{font-size:.85rem;color:var(--page-muted);margin-top:18px}
+@media (min-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr) 420px;grid-template-areas:'intro stage' 'feats stage';grid-template-rows:auto 1fr;gap:28px 56px;padding-top:40px}
+  .scenes{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+  .stage{align-self:start;position:sticky;top:24px}
+  .device{height:812px;border-radius:44px;border:10px solid #231a14;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+}
+
+/* ---------- app ---------- */
+.app{--a-bg:#fbf5ea;--a-surface:#fffdf8;--a-ink:#2a1f1a;--a-muted:#6a5b50;--a-rule:#e8dcc8;--a-fill:#f3e8d4;--a-accent:#a3203a;--a-on-accent:#fff;--a-green:#1f5a47;--a-green-bg:#dcefe6;--a-gold:#7a4e0a;--a-gold-bg:#f8e8c4;--a-red-bg:#f8dde2;--a-bar:#a3203a;--a-bar2:#1f5a47}
+.app[data-theme="dark"]{--a-bg:#17120f;--a-surface:#221b17;--a-ink:#f6ebdd;--a-muted:#b9a898;--a-rule:#3a2e27;--a-fill:#2c231d;--a-accent:#f08a9b;--a-on-accent:#2a0d14;--a-green:#6fcfa8;--a-green-bg:#14302a;--a-gold:#e8b04a;--a-gold-bg:#35290f;--a-red-bg:#3b1820;--a-bar:#f08a9b;--a-bar2:#6fcfa8}
+.device{width:100%;max-width:390px;background:var(--a-bg);color:var(--a-ink);overflow:hidden;position:relative;display:flex;flex-direction:column;min-height:640px;border:1px solid var(--page-rule)}
+.statusbar{display:none;justify-content:space-between;padding:14px 26px 6px;font-size:.8rem;font-weight:600}
+@media (min-width:900px){.statusbar{display:flex}}
+.screen{flex:1;overflow:auto;padding:8px 16px 24px;-webkit-overflow-scrolling:touch}
+@media (max-width:899px){.screen{overflow:visible}}
+.navtitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 12px}
+.navtitle h2{font:600 1.9rem/1.1 var(--serif);letter-spacing:-.01em;margin:0}
+.sub{color:var(--a-muted);font-size:.9rem;margin:0 0 14px}
+.tabbar{display:flex;border-top:1px solid var(--a-rule);background:var(--a-surface);padding:4px 2px calc(6px + env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:5}
+.tabbar button{flex:1;background:none;border:0;display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:52px;font-size:.68rem;font-weight:600;color:var(--a-muted);border-radius:10px}
+.tabbar button[aria-current="page"]{color:var(--a-accent)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabbar svg{width:24px;height:24px}
+.card{background:var(--a-surface);border:1px solid var(--a-rule);border-radius:18px;padding:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--a-rule);background:var(--a-surface);color:var(--a-ink);font-weight:600;text-align:center;line-height:1.2}
+.btn.pri{background:var(--a-accent);color:var(--a-on-accent);border-color:transparent}
+.btn.block{display:flex;width:100%}
+.btn.sm{white-space:nowrap;min-height:40px;padding:0 12px;font-size:.9rem;border-radius:12px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--a-fill);color:var(--a-ink);white-space:nowrap}
+.chip.green{background:var(--a-green-bg);color:var(--a-green)}
+.chip.gold{background:var(--a-gold-bg);color:var(--a-gold)}
+.chip.red{background:var(--a-red-bg);color:var(--a-accent)}
+.chip.pro{background:var(--a-accent);color:var(--a-on-accent)}
+.seg{display:flex;background:var(--a-fill);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:36px;font-size:.82rem;font-weight:600;color:var(--a-muted);padding:0 6px}
+.seg button[aria-pressed="true"]{background:var(--a-surface);color:var(--a-ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.sec{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--a-muted);margin:20px 4px 8px;font-weight:700}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--a-rule);width:100%;background:none;border-inline:0;border-top:0;text-align:left;color:inherit}
+.row:last-child{border-bottom:0}.row .grow{flex:1;min-width:0}.row b{display:block;font-size:.95rem}.row small{color:var(--a-muted)}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 1rem var(--serif);flex:none;background:var(--a-fill);color:var(--a-ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--a-surface);border:1px solid var(--a-rule);border-radius:16px;padding:12px 8px;text-align:center}
+.stat b{display:block;font:600 1.6rem/1 var(--serif)}.stat span{font-size:.72rem;color:var(--a-muted)}
+.meter{height:10px;border-radius:99px;background:var(--a-fill);overflow:hidden}.meter>span{display:block;height:100%;background:var(--a-green);border-radius:99px}
+/* balance bars */
+.person{padding:12px 0;border-bottom:1px solid var(--a-rule)}.person:last-child{border-bottom:0}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ph b{flex:1}
+.bar{position:relative;height:12px;border-radius:99px;background:var(--a-fill);margin:6px 0 2px}
+.bar .got{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--a-bar)}
+.bar.sp .got{background:var(--a-bar2)}
+.bar .plan{position:absolute;top:0;bottom:0;border-radius:0 99px 99px 0;background:repeating-linear-gradient(45deg,var(--a-gold-bg),var(--a-gold-bg) 4px,transparent 4px,transparent 8px);border:1px dashed var(--a-gold)}
+.bar .avg{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--a-ink);opacity:.7}
+.bl{display:flex;justify-content:space-between;font-size:.76rem;color:var(--a-muted)}
+.verdict{font-size:.8rem;margin-top:6px}
+/* gift card */
+.gift{background:var(--a-surface);border:1px solid var(--a-rule);border-radius:18px;padding:12px 14px;display:grid;gap:8px;margin-bottom:10px}
+.gift.new{box-shadow:0 0 0 3px var(--a-accent);animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.97)}to{transform:none}}
+.gift h3{margin:0;font-size:1rem;line-height:1.25}
+.gift .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--a-muted)}
+.gift .act{display:flex;gap:8px;flex-wrap:wrap}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label,.field legend{font-size:.8rem;font-weight:700;color:var(--a-muted)}
+.field input[type=text],.field input[type=number],.field input[type=url],.field select{min-height:48px;border-radius:12px;border:1px solid var(--a-rule);background:var(--a-surface);padding:0 12px;width:100%}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--a-accent)}
+fieldset{border:0;padding:0;margin:0 0 12px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end}
+.sheet{background:var(--a-bg);border-radius:22px 22px 0 0;max-height:94%;overflow:auto;padding:8px 16px 28px;width:100%;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet,.gift.new{animation:none}}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--a-rule);margin:4px auto 10px}
+.toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:var(--a-ink);color:var(--a-bg);padding:10px 16px;border-radius:99px;font-size:.85rem;font-weight:600;z-index:20;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.disc{font-size:.75rem;color:var(--a-muted);margin-top:12px}
+.hero{background:var(--a-accent);color:var(--a-on-accent);border-radius:22px;padding:18px;display:grid;gap:8px}
+.hero h3{font:600 1.5rem/1.15 var(--serif);margin:0}
+.wishcard{border-radius:22px;padding:22px 18px;background:linear-gradient(160deg,#a3203a,#6d1427);color:#fff;display:grid;gap:10px}
+.wishcard h3{font:600 1.6rem/1.1 var(--serif);margin:0}
+.wishcard li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.wishcard ul{margin:0;padding:0;list-style:none}
+.pill{border-radius:99px;border:1px solid var(--a-rule);padding:6px 12px;font-size:.82rem;background:var(--a-surface)}
+.safari{margin:-8px -16px -24px;min-height:660px;background:#eceff3;color:#14161a;position:relative;overflow:hidden}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.widget{border-radius:22px;padding:14px;background:var(--a-surface);border:1px solid var(--a-rule);display:grid;gap:4px}
+.watch{width:150px;aspect-ratio:1/1.18;border-radius:34px;background:#000;color:#fff;padding:14px;display:grid;align-content:center;justify-items:center;gap:2px;margin:auto}
+@media (min-width:900px){.device{height:812px;border-radius:44px;border:10px solid #231a14;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#device">Skip to the mockup</a>
+<div class="banner" role="note">Concept mockup, not a shipping app. People, gifts, and prices are made up. Try marking a gift purchased.</div>
+
+<div class="wrap">
+  <section class="intro" aria-labelledby="h">
+    <h1 id="h">Gift Log</h1>
+    <p class="lead">Shop for your kids together, without spoiling the surprise. One household plan, a purchase log, and an at-a-glance summary of what everyone is getting.</p>
+    <nav aria-label="Mockup scenes"><div class="scenes" id="scenes"></div></nav>
+    <div class="note" aria-live="polite"><h2 id="noteH"></h2><p id="noteP"></p></div>
+  </section>
+
+  <div class="stage">
+    <div class="device app" id="device" data-theme="light" role="region" aria-label="Gift Log prototype">
+      <div class="statusbar" aria-hidden="true"><span>9:41</span><span>●●● 5G ▮</span></div>
+      <main class="screen" id="screen" tabindex="-1"></main>
+      <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
+      <div id="overlay"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section class="featsec" aria-label="Everything in this concept">
+    <ul class="feats">
+      <li><span>Household plan, two editors <small>you and your partner, live, via iCloud sharing</small></span></li>
+      <li><span>Recipient-blind <small>surprises hidden on a kid’s device; honest about its limits</small></span></li>
+      <li><span>Gift pipeline <small>idea → planned → purchased → wrapped → given</small></span></li>
+      <li><span>Purchase log <small>price paid, store, who bought it, when</small></span></li>
+      <li><span>Occasion summary <small>everyone at a glance: count and spend, balance cues</small></span></li>
+      <li><span>Find it <small>search any retailer, then paste the link back</small></span></li>
+      <li><span>Your own wish list <small>share as text, PDF, image card, web link, or to another Gift Log user</small></span></li>
+      <li><span>Save from Safari <small>share extension</small></span></li>
+      <li><span>Pro <small>year-over-year, budget targets, widget and Watch, more collaborators</small></span></li>
+    </ul>
+    <p class="fine">Concept only. Registries, live price lookup, and Secret Santa are later ideas, not in this mockup.</p>
+  </section>
+</div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+const fmt2 = n => '$' + n.toFixed(2).replace(/\.00$/,'');
+const ICON = {
+  home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  bag:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 5a3.5 3.5 0 010 7M18 14c2 .6 3.3 2.6 3.5 6"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.5 4-7 8-7s7.3 2.5 8 7"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  share:'<path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/>',
+  gift:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3 9h18M12 9c-4-6-8-2-4 0M12 9c4-6 8-2 4 0"/>',
+  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  doc:'<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
+  img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
+  msg:'<path d="M4 5h16v11H9l-5 4z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+};
+const ic = (n,c='i') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+
+/* ============ data (made up) ============ */
+const PEOPLE = ['Emma','Jake','Grandma','Sam'];
+const ROLE = {Emma:'Daughter, 9',Jake:'Son, 6',Grandma:'Grandma',Sam:'Partner'};
+let nextId = 100;
+const G = [
+ {id:1,t:'LEGO Botanical orchid',f:'Emma',s:'purchased',est:49,paid:44,store:'Target',by:'You',h:true},
+ {id:2,t:'Wings of Fire #6',f:'Emma',s:'purchased',est:12,paid:11.99,store:'Amazon',by:'Sam',h:true},
+ {id:3,t:'Ice skates',f:'Emma',s:'purchased',est:60,paid:58,store:'Local shop',by:'Sam',h:true},
+ {id:4,t:'Headphones',f:'Emma',s:'wrapped',est:40,paid:39,store:'Amazon',by:'You',h:true},
+ {id:5,t:'Art set',f:'Emma',s:'planned',est:35,h:true},
+ {id:6,t:'Hoodie',f:'Emma',s:'planned',est:30,h:true},
+ {id:7,t:'Science kit',f:'Emma',s:'idea',est:28,h:false,wish:true},
+ {id:8,t:'Soccer ball',f:'Jake',s:'purchased',est:22,paid:22,store:'Target',by:'You',h:true},
+ {id:9,t:'Hot Wheels track',f:'Jake',s:'purchased',est:45,paid:45,store:'Walmart',by:'Sam',h:true},
+ {id:10,t:'Rain boots',f:'Jake',s:'purchased',est:40,paid:38,store:'Target',by:'Sam',h:true},
+ {id:11,t:'Board game',f:'Jake',s:'planned',est:30,h:true},
+ {id:12,t:'Photo book',f:'Grandma',s:'purchased',est:65,paid:64,store:'Local shop',by:'You',h:true},
+ {id:13,t:'Scarf',f:'Grandma',s:'planned',est:40,h:true},
+ {id:14,t:'Candle',f:'Sam',s:'purchased',est:25,paid:24,store:'Local shop',by:'You',h:true},
+ {id:15,t:'Gloves',f:'Sam',s:'purchased',est:25,paid:25,store:'Target',by:'You',h:true},
+ {id:16,t:'Cookbook',f:'Sam',s:'planned',est:30,h:true}
+];
+const LAST_YEAR = {Emma:140,Jake:118,Grandma:55,Sam:60};
+const BUDGET = 550;
+const MINE = [
+ {t:'Trail running shoes',p:'$140',note:'Size 11, any color'},
+ {t:'Coffee beans subscription',p:'$18/mo',note:'Medium roast'},
+ {t:'A good paperback',p:'$15',note:'Anything sci-fi'},
+ {t:'Wool socks',p:'$20',note:'Gray or navy'}
+];
+const ACT = [{t:'Sam marked Rain boots purchased',w:'2h ago'},{t:'You marked Soccer ball purchased',w:'Yesterday'},{t:'Sam added an idea for Sam’s mom',w:'Yesterday'}];
+const ACQ = new Set(['purchased','wrapped','given']);
+
+const S = {scene:'home',theme:'light',mode:'parent',filter:'all',who:'all',view:'now',sheet:null,sel:null,newId:null,shareTab:'text',edit:null,find:null,pv:null,onb:0,priceDraft:null};
+
+/* ============ computations ============ */
+function perPerson(){
+  return PEOPLE.map(n=>{
+    const gs = G.filter(g=>g.f===n && g.s!=='idea');
+    const got = gs.filter(g=>ACQ.has(g.s)), plan = gs.filter(g=>g.s==='planned');
+    return {n,got:got.length,spent:got.reduce((a,g)=>a+(g.paid||0),0),plan:plan.length,planEst:plan.reduce((a,g)=>a+g.est,0)};
+  });
+}
+function totals(){
+  const pp = perPerson();
+  const spent = pp.reduce((a,p)=>a+p.spent,0), planEst = pp.reduce((a,p)=>a+p.planEst,0);
+  return {pp,spent,planEst,toBuy:pp.reduce((a,p)=>a+p.plan,0),got:pp.reduce((a,p)=>a+p.got,0),
+    wrapped:G.filter(g=>g.s==='wrapped').length};
+}
+function verdict(p,avgC,avgS){
+  const lowC = p.got < avgC*.6, lowS = p.spent < avgS*.6;
+  if (lowC && lowS) return {c:'red',t:'Below average on count and spend'};
+  if (lowC) return {c:'green',t:'Fewer gifts, similar spend. Probably fine.'};
+  if (lowS) return {c:'gold',t:'Similar count, lower spend. Worth a look.'};
+  return {c:'green',t:'Balanced'};
+}
+const stCls = s => ({idea:'',planned:'gold',purchased:'green',wrapped:'green',given:'green'}[s]);
+const stLab = s => s[0].toUpperCase()+s.slice(1);
+
+/* ============ screens ============ */
+const SCENES = [
+ ['welcome','Welcome','First run: create the household, add the kids, invite your partner. Or skip it and use the app on your own.'],
+ ['home','Home','The occasion at a glance, with live activity from your partner. Tap the demo button to see a partner edit land.'],
+ ['summary','Summary','The reason the app exists: everyone at a glance, count and spend side by side, with a balance cue. Ten gifts for one person and two for another is fine if the cost matches. Try marking a gift purchased, then come back.'],
+ ['shop','Shop','The giver view with full detail. Find it, then log what you paid. Hidden-from-recipient gifts are marked.'],
+ ['add','Add gift','Title, link, photo, estimate, and who it is hidden from. “Find it” opens retailer searches.'],
+ ['people','People','Household members and gift recipients, with an invite for your partner and per-person wish lists.'],
+ ['wish','My wish list','Your own list, shared as text, PDF, an image card, a web link, or to another Gift Log user.'],
+ ['kid',"Emma’s iPad",'Surprise mode on a shared device. Only her own wish list shows; the plan, purchases, and summary stay behind a parent PIN. It hides things on this device and is not security against a determined teen.'],
+ ['ext','Safari extension','Save a product from Safari straight into a person’s list, with the page title filled in.'],
+ ['pro','Pro','Year-over-year comparison, budget targets, a widget and Watch glance, and more collaborators. One purchase covers the household through Family Sharing.']
+];
+const TABS = [['home','Home','home'],['summary','Summary','chart'],['shop','Shop','bag'],['people','People','users'],['wish','Me','user']];
+
+function themeSeg(){ return `<div class="seg" role="group" aria-label="Appearance" style="width:140px"><button data-theme-set="light" aria-pressed="${S.theme==='light'}">Light</button><button data-theme-set="dark" aria-pressed="${S.theme==='dark'}">Dark</button></div>`; }
+
+function welcome(){
+  const steps = [
+   ['Create your household','Gift Log keeps one shared plan for your family. Name it anything.',`<div class="field"><label for="hn">Household name</label><input id="hn" type="text" value="The Parkers" autocomplete="off"></div>`],
+   ['Add the people you shop for','Kids, grandparents, friends. You can change this any time.',`<div style="display:flex;gap:8px;flex-wrap:wrap">${['Emma','Jake','Grandma'].map(n=>`<span class="pill">${n}</span>`).join('')}<span class="pill" style="border-style:dashed">+ Add</span></div>`],
+   ['Invite your partner','They get a Messages link and join with their own iCloud account. You both edit the same plan.',`<button class="btn block" data-toast="Invite link ready for Messages">${ic('msg')} Send invite in Messages</button><p class="disc">No account to create. Free for two editors.</p>`]
+  ];
+  const st = steps[S.onb];
+  return `<div style="text-align:center;padding:12px 0 4px">${ic('gift','i')}</div>
+  <div class="hero" style="margin:8px 0 18px"><h3>Shop together. Keep surprises.</h3><span style="opacity:.92;font-size:.95rem">Step ${S.onb+1} of 3</span></div>
+  <h2 style="font:600 1.4rem var(--serif);margin:0 0 6px">${st[0]}</h2><p class="sub">${st[1]}</p>${st[2]}
+  <div style="display:flex;gap:8px;margin-top:18px"><button class="btn pri" style="flex:1" data-onb="next">${S.onb<2?'Continue':'Get started'}</button><button class="btn" data-go="home">Skip</button></div>
+  <p class="disc" style="text-align:center">Skip any step. Single-user mode is still useful.</p>`;
+}
+
+function home(){
+  const T = totals(), pct = Math.min(100,T.spent/BUDGET*100);
+  return `
+  <div class="navtitle"><h2>Gift Log</h2>${themeSeg()}</div>
+  <div class="field" style="margin-bottom:12px"><label class="sr" for="occ">Occasion</label><select id="occ" aria-label="Occasion"><option>Christmas 2026</option><option>Emma’s birthday · Mar 14</option><option>Jake’s birthday · Jun 2</option></select></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><b>Spent so far</b><span><b style="font:600 1.4rem var(--serif)">${fmt(T.spent)}</b> <small style="color:var(--a-muted)">of ${fmt(BUDGET)}</small></span></div>
+    <div class="meter" style="margin:10px 0 6px" role="img" aria-label="${fmt(T.spent)} spent of ${fmt(BUDGET)}"><span style="width:${pct}%"></span></div>
+    <small style="color:var(--a-muted)">Plus about ${fmt(T.planEst)} still planned</small>
+  </div>
+  <div class="stats" style="margin-top:10px">
+    <div class="stat"><b>${T.toBuy}</b><span>To shop</span></div>
+    <div class="stat"><b>${T.got-T.wrapped}</b><span>Purchased</span></div>
+    <div class="stat"><b>${T.wrapped}</b><span>Wrapped</span></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn pri" style="flex:1" data-go="summary">${ic('chart')} See everyone</button><button class="btn" style="flex:1" data-go="shop">${ic('bag')} Shop list</button></div>
+  <div class="sec">Activity</div>
+  <div class="card" style="padding:4px 14px">${ACT.map((a,i)=>`<div class="row" style="${i===0&&S.newId?'font-weight:600':''}"><span class="avatar" aria-hidden="true">${a.t[0]}</span><span class="grow"><b style="font-weight:600">${a.t}</b><small>${a.w}</small></span></div>`).join('')}</div>
+  <button class="btn block" style="margin-top:12px" data-demo-sync>${ic('users')} Demo: Sam adds an idea from her phone</button>
+  <p class="disc">Edits sync through iCloud sharing, usually within seconds.</p>`;
+}
+
+function summary(){
+  const T = totals(), n = T.pp.length;
+  const avgC = T.pp.reduce((a,p)=>a+p.got,0)/n, avgS = T.pp.reduce((a,p)=>a+p.spent,0)/n;
+  const maxC = Math.max(...T.pp.map(p=>p.got+p.plan)), maxS = Math.max(...T.pp.map(p=>p.spent+p.planEst));
+  const last = S.view==='last';
+  return `
+  <div class="navtitle"><h2>Summary</h2><span class="chip">Christmas 2026</span></div>
+  <div class="seg" role="group" aria-label="Compare" style="margin-bottom:12px"><button data-view="now" aria-pressed="${!last}">This year</button><button data-view="last" aria-pressed="${last}">vs 2025 <span class="chip pro" style="margin-left:4px">Pro</span></button></div>
+  <div class="hero" style="margin-bottom:12px">
+    <span style="font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.9">Everyone at a glance</span>
+    <h3>${fmt(T.spent)} spent on ${T.got} gifts</h3>
+    <span style="opacity:.92;font-size:.9rem">${T.toBuy} still to buy, about ${fmt(T.planEst)}. Budget ${fmt(BUDGET)}.</span>
+  </div>
+  <div class="card" style="padding:4px 14px">
+  ${T.pp.map(p=>{
+    const v = verdict(p,avgC,avgS);
+    const ly = LAST_YEAR[p.n]; const diff = p.spent-ly;
+    return `<div class="person">
+      <div class="ph"><span class="avatar" aria-hidden="true">${p.n[0]}</span><b>${p.n}</b><span class="chip ${v.c}">${v.c==='green'?'✓ ':'! '}${v.c==='red'?'Low':v.c==='gold'?'Check':'OK'}</span></div>
+      <div class="bl"><span><b style="color:var(--a-ink)">${p.got}</b> gift${p.got===1?'':'s'}${p.plan?` · ${p.plan} planned`:''}</span><span>avg ${avgC.toFixed(1)}</span></div>
+      <div class="bar" role="img" aria-label="${p.got} gifts bought${p.plan?', '+p.plan+' planned':''}; average ${avgC.toFixed(1)}"><div class="got" style="width:${p.got/maxC*100}%"></div>${p.plan?`<div class="plan" style="left:${p.got/maxC*100}%;width:${p.plan/maxC*100}%"></div>`:''}<div class="avg" style="left:${avgC/maxC*100}%"></div></div>
+      <div class="bl" style="margin-top:8px"><span><b style="color:var(--a-ink)">${fmt(p.spent)}</b> spent${p.planEst?` · ${fmt(p.planEst)} planned`:''}</span><span>avg ${fmt(avgS)}</span></div>
+      <div class="bar sp" role="img" aria-label="${fmt(p.spent)} spent; average ${fmt(avgS)}"><div class="got" style="width:${p.spent/maxS*100}%"></div>${p.planEst?`<div class="plan" style="left:${p.spent/maxS*100}%;width:${p.planEst/maxS*100}%"></div>`:''}<div class="avg" style="left:${avgS/maxS*100}%"></div></div>
+      <div class="verdict" style="color:var(--a-muted)">${v.t}${last?` <b style="color:var(--a-ink)">· ${diff>=0?'+':'−'}${fmt(Math.abs(diff))} vs last year (${fmt(ly)})</b>`:''}</div>
+    </div>`;}).join('')}
+  </div>
+  <p class="sub" style="margin-top:10px"><span style="display:inline-block;width:2px;height:12px;background:var(--a-ink);vertical-align:-2px;margin-right:6px"></span>Household average. Hatched = still planned. Parents only: never shown on a recipient’s device.</p>
+  <div style="display:flex;gap:8px"><button class="btn" style="flex:1" data-toast="PDF of “what we got everyone” ready">${ic('doc')} Share summary</button><button class="btn" style="flex:1" data-go="pro">${ic('chart')} Budgets (Pro)</button></div>`;
+}
+
+function shop(){
+  const list = G.filter(g=>(S.filter==='all'||(S.filter==='tobuy'?g.s==='planned'||g.s==='idea':ACQ.has(g.s))) && (S.who==='all'||g.f===S.who));
+  const T = totals();
+  return `
+  <div class="navtitle"><h2>Shop</h2><button class="btn sm pri" data-sheet="add">${ic('plus')} Add</button></div>
+  <div class="seg" role="group" aria-label="Filter" style="margin-bottom:8px">${[['all','All'],['tobuy','To buy'],['bought','Purchased']].map(([k,l])=>`<button data-filter="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}</div>
+  <div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px" role="group" aria-label="For">${['all',...PEOPLE].map(n=>`<button class="pill" style="${S.who===n?'background:var(--a-ink);color:var(--a-bg)':''}" data-who="${n}" aria-pressed="${S.who===n}">${n==='all'?'Everyone':n}</button>`).join('')}</div>
+  ${list.length?list.map(g=>`
+  <article class="gift ${S.newId===g.id?'new':''}">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${g.t}</h3><span class="chip ${stCls(g.s)}">${stLab(g.s)}</span></div>
+    <div class="meta"><span>For ${g.f}</span><span>·</span><span>${g.paid!=null?`paid ${fmt2(g.paid)} (est ${fmt(g.est)})`:`est ${fmt(g.est)}`}</span>${g.store?`<span>· ${g.store}</span>`:''}${g.by?`<span>· by ${g.by}</span>`:''}</div>
+    ${g.h?`<div class="meta"><span class="chip">${ic('lock')} Hidden from ${g.f==='Sam'?'Sam':g.f}</span></div>`:''}
+    <div class="act">
+      ${ACQ.has(g.s)?`<button class="btn sm" data-wrap="${g.id}">${g.s==='wrapped'?'Mark given':'Mark wrapped'}</button>`:`<button class="btn sm" data-find="${g.id}">${ic('search')} Find it</button><button class="btn sm pri" data-buy="${g.id}">Mark purchased</button>`}
+    </div>
+  </article>`).join(''):`<div class="card" style="text-align:center;color:var(--a-muted);padding:28px">Nothing here yet. Add an idea, or switch the filter.</div>`}`;
+}
+
+function people(){
+  return `
+  <div class="navtitle"><h2>People</h2></div>
+  <div class="sec" style="margin-top:4px">Household</div>
+  <div class="card" style="padding:4px 14px">
+    <div class="row"><span class="avatar" aria-hidden="true">Y</span><span class="grow"><b>You</b><small>Editor · this device</small></span><span class="chip green">Syncing</span></div>
+    <div class="row"><span class="avatar" aria-hidden="true">S</span><span class="grow"><b>Sam</b><small>Editor · joined Oct 28</small></span><span class="chip green">Syncing</span></div>
+  </div>
+  <button class="btn block" style="margin-top:10px" data-toast="Invite link ready for Messages">${ic('plus')} Invite a collaborator <span class="chip pro">3+ Pro</span></button>
+  <div class="sec">Shopping for</div>
+  <div class="card" style="padding:4px 14px">
+  ${totals().pp.map(p=>`<button class="row" data-who-go="${p.n}"><span class="avatar" aria-hidden="true">${p.n[0]}</span><span class="grow"><b>${p.n}</b><small>${ROLE[p.n]} · ${p.got+p.plan} gifts · ${p.plan} to buy</small></span>${ic('check','i')}</button>`).join('')}
+  </div>
+  <button class="btn block" style="margin-top:10px" data-toast="Add a person">${ic('plus')} Add a person</button>
+  <p class="disc">Tap someone to see just their gifts. Sharing a wish list for Emma exports only the non-surprise ideas.</p>`;
+}
+
+function wish(){
+  return `
+  <div class="navtitle"><h2>Me</h2>${themeSeg()}</div>
+  <div class="sec" style="margin-top:4px">My wish list</div>
+  <div class="card" style="padding:4px 14px">${MINE.map(m=>`<div class="row"><span class="grow"><b>${m.t}</b><small>${m.note}</small></span><span style="font-weight:700">${m.p}</span></div>`).join('')}</div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" style="flex:1" data-sheet="share">${ic('share')} Share my list</button><button class="btn" style="flex:1" data-toast="Add something you’d like">${ic('plus')} Add</button></div>
+  <div class="sec">Household</div>
+  <div class="card" style="padding:4px 14px">
+    <div class="row"><span class="grow"><b>Surprise mode on this device</b><small>Hide gifts for a recipient. Not security against a determined teen.</small></span></div>
+    <div class="row"><span class="grow"><b>Switch this device to Emma’s iPad</b><small>Shows only her own wish list. Parent PIN to return.</small></span><button class="btn sm" data-go="kid">Preview</button></div>
+    <div class="row"><span class="grow"><b>iCloud</b><small>Signed in · household shared</small></span><span class="chip green">Syncing</span></div>
+  </div>
+  <button class="card" style="width:100%;text-align:left;margin-top:12px;border-color:var(--a-accent)" data-go="pro"><b>Gift Log Pro</b><br><small style="color:var(--a-muted)">Year-over-year, budgets, widget, Watch. $12.99/year, whole household.</small></button>`;
+}
+
+function kid(){
+  const mine = G.filter(g=>g.f==='Emma' && !g.h);
+  return `
+  <div class="navtitle"><h2>Emma’s list</h2><span class="chip">${ic('lock')} Surprise mode</span></div>
+  <p class="sub">Things you’d like. Tell a grown-up when you add something!</p>
+  <div class="card" style="padding:4px 14px">${mine.map(g=>`<div class="row"><span class="avatar" aria-hidden="true">${ic('gift')}</span><span class="grow"><b>${g.t}</b><small>I’d like this</small></span></div>`).join('')}
+  <div class="row"><span class="avatar" aria-hidden="true" style="color:var(--a-accent)">${ic('plus')}</span><span class="grow"><b style="color:var(--a-accent)">Add something I want</b></span></div></div>
+  <div class="card" style="margin-top:14px;background:var(--a-fill);border-color:transparent"><b>${ic('lock')} Where is everything else?</b><p style="margin:6px 0 0;font-size:.9rem;color:var(--a-muted)">The plan, purchases, and summary are kept off this device. A parent unlocks them with a PIN.</p></div>
+  <button class="btn block" style="margin-top:12px" data-go="wish">Parent: unlock with PIN</button>
+  <p class="disc">For a stronger guarantee, give each child their own iCloud account and don’t install the app on their device.</p>`;
+}
+
+function ext(){
+  return `<div class="safari">
+    <div style="padding:14px 16px;font:600 .8rem var(--font);display:flex;justify-content:space-between"><span>Safari · target.com</span><span>AA</span></div>
+    <div style="padding:0 16px"><div style="background:#fff;border-radius:14px;padding:14px;border:1px solid #ddd"><div style="height:140px;border-radius:10px;background:linear-gradient(135deg,#f7c9c9,#f0e0b8);display:grid;place-items:center;font:600 1.1rem var(--serif);color:#2a1f1a">LEGO Botanical Orchid</div><b style="display:block;margin-top:10px">LEGO Icons Orchid 10311</b><span>$49.99</span></div></div>
+    <div class="dim"></div>
+    <div style="position:absolute;inset:auto 0 0 0;background:#fbf5ea;color:#2a1f1a;border-radius:22px 22px 0 0;padding:14px 16px 22px;animation:up .25s ease-out" role="dialog" aria-label="Save to Gift Log">
+      <div class="grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 1.2rem var(--serif)">Save to Gift Log</b><button class="btn sm" data-go="shop" style="background:#fff;color:#2a1f1a" aria-label="Cancel">${ic('x')}</button></div>
+      <div class="field" style="margin-top:12px"><label for="et">Title (from the page)</label><input id="et" type="text" value="LEGO Icons Orchid 10311" style="background:#fff;color:#2a1f1a"></div>
+      <div class="field"><label for="eu">Link</label><input id="eu" type="url" value="target.com/p/lego-icons-orchid" style="background:#fff;color:#2a1f1a"></div>
+      <div class="field"><label for="ef">For</label><select id="ef" style="background:#fff;color:#2a1f1a"><option>Emma</option><option>Jake</option><option>Grandma</option><option>Sam</option></select></div>
+      <button class="btn pri block" style="background:#a3203a;color:#fff" data-ext-save>Save to Gift Log</button>
+    </div></div>`;
+}
+
+function pro(){
+  const maxv = Math.max(...Object.values(LAST_YEAR), ...totals().pp.map(p=>p.spent+p.planEst));
+  const T = totals();
+  return `
+  <div class="navtitle"><h2>Gift Log Pro</h2><button class="btn sm" data-go="wish" aria-label="Close">${ic('x')}</button></div>
+  <div class="hero" style="margin-bottom:12px"><h3>Plan the whole year, not just December</h3><span style="opacity:.92">$12.99 a year. One purchase covers both parents through Family Sharing.</span></div>
+  <div class="card" style="padding:6px 14px"><ul style="list-style:none;margin:0;padding:0">${['Year-over-year comparison','Budget targets per person with over/under flags','Widget and Apple Watch “still to buy”','Unlimited occasions and history','Share lists with other Gift Log users, co-edit','3+ collaborators','Themed PDF cards'].map(x=>`<li class="row" style="padding:10px 0">${ic('check')}<span class="grow">${x}</span></li>`).join('')}</ul></div>
+  <p class="disc">Free forever: two editors, one household, the purchase log, and the summary.</p>
+  <div class="sec">Year over year</div>
+  <div class="card"><svg viewBox="0 0 300 150" role="img" aria-label="Spend per person this year compared with last year" style="width:100%;height:auto">
+    ${T.pp.map((p,i)=>{const x=18+i*72, h1=LAST_YEAR[p.n]/maxv*100, h2=(p.spent+p.planEst)/maxv*100;
+     return `<rect x="${x}" y="${120-h1}" width="22" height="${h1}" rx="3" fill="var(--a-rule)"/><rect x="${x+26}" y="${120-h2}" width="22" height="${h2}" rx="3" fill="var(--a-accent)"/><text x="${x+24}" y="140" text-anchor="middle" font-size="11" fill="var(--a-muted)">${p.n}</text>`;}).join('')}
+  </svg><small style="color:var(--a-muted)"><span style="display:inline-block;width:10px;height:10px;background:var(--a-rule);border-radius:2px"></span> 2025 &nbsp; <span style="display:inline-block;width:10px;height:10px;background:var(--a-accent);border-radius:2px"></span> 2026 (spent + planned)</small></div>
+  <div class="sec">Widget and Watch</div>
+  <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="widget"><small style="color:var(--a-muted)">Gift Log · Christmas</small><b style="font:600 2rem/1 var(--serif)">${T.toBuy}</b><span style="font-size:.85rem">gifts left to buy</span><small style="color:var(--a-muted)">about ${fmt(T.planEst)}</small></div>
+    <div class="watch"><span style="font-size:.7rem;opacity:.8">Still to buy</span><span style="font:600 2.6rem/1 var(--serif)">${T.toBuy}</span><span style="font-size:.7rem;opacity:.8">Emma ${T.pp[0].plan} · Jake ${T.pp[1].plan}</span></div>
+  </div>
+  <button class="btn pri block" style="margin-top:14px" data-toast="StoreKit purchase sheet opens here">Start Pro · $12.99/year</button>`;
+}
+
+/* ============ sheets ============ */
+function sheetWrap(title,body,label){
+  return `<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="${label||title}" data-stop>
+   <div class="grab"></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0;font:600 1.4rem var(--serif)">${title}</h3><button class="btn sm" data-close aria-label="Close">${ic('x')}</button></div>${body}</div></div>`;
+}
+function sheetAdd(){
+  const g = S.edit ? G.find(x=>x.id===S.edit) : null;
+  return sheetWrap(g?'Edit gift':'Add gift',`
+   <div class="field"><label for="gt">Title</label><input id="gt" type="text" value="${g?g.t:''}" placeholder="What is it?" autocomplete="off"></div>
+   <div class="field"><label for="gf">For</label><select id="gf">${PEOPLE.map(n=>`<option ${g&&g.f===n?'selected':''}>${n}</option>`).join('')}</select></div>
+   <div class="field"><label for="gl">Link (optional)</label><input id="gl" type="url" placeholder="Paste a product link"></div>
+   <div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn sm" data-find-new>${ic('search')} Find it</button><button class="btn sm" data-toast="Photos or camera">${ic('img')} Add photo</button></div>
+   <div class="field"><label for="ge">Estimated price</label><input id="ge" type="number" inputmode="decimal" value="${g?g.est:''}" placeholder="0"></div>
+   <fieldset><legend style="font-size:.8rem;font-weight:700;color:var(--a-muted)">Hide from</legend>
+     ${PEOPLE.map(n=>`<label class="check"><input type="checkbox" ${(!g||g.h)&&n==='Emma'||(g&&g.h&&g.f===n)?'checked':''}> ${n}</label>`).join('')}</fieldset>
+   <div class="field"><label>Status</label><div class="seg" role="group" aria-label="Status">${['idea','planned','purchased'].map(s=>`<button type="button" data-status="${s}" aria-pressed="${(g?g.s:'planned')===s}">${stLab(s)}</button>`).join('')}</div></div>
+   <button class="btn pri block" data-save-gift>Save</button>`);
+}
+function sheetFind(){
+  const g = S.find ? G.find(x=>x.id===S.find) : null;
+  const q = encodeURIComponent((g?g.t:$('#gt')?.value)||'gift idea');
+  const shops = [['Amazon',`https://www.amazon.com/s?k=${q}`],['Target',`https://www.target.com/s?searchTerm=${q}`],['Walmart',`https://www.walmart.com/search?q=${q}`],['Google Shopping',`https://www.google.com/search?tbm=shop&q=${q}`]];
+  return sheetWrap('Find it',`
+   <p class="sub">Search for <b>${g?g.t:'your item'}</b> at a store. Gift Log never sees what you browse. Paste the link you like back into the gift.</p>
+   <div class="card" style="padding:4px 14px">${shops.map(([n,u])=>`<a class="row" style="text-decoration:none;color:inherit" href="${u}" target="_blank" rel="noopener"><span class="grow"><b>${n}</b></span><small>Search ↗</small></a>`).join('')}
+   <button class="row" data-toast="Add a local store to your list"><span class="grow"><b>Add a local store</b><small>Saved for next time</small></span>${ic('plus')}</button></div>
+   <p class="disc">Live price comparison and price-drop alerts are a later idea (they would need a paid price service).</p>`);
+}
+function sheetBuy(){
+  const g = G.find(x=>x.id===S.pv); if(!g) return '';
+  return sheetWrap('Mark purchased',`
+   <p class="sub"><b>${g.t}</b> for ${g.f}</p>
+   <div class="field"><label for="pp">Price paid</label><input id="pp" type="number" inputmode="decimal" step="0.01" value="${g.est}"></div>
+   <div class="field"><label for="ps">Store</label><select id="ps">${['Target','Amazon','Walmart','Local shop','Other'].map(s=>`<option>${s}</option>`).join('')}</select></div>
+   <div class="field"><label>Bought by</label><div class="seg" role="group" aria-label="Bought by"><button data-by="You" aria-pressed="${S.by!=='Sam'}">You</button><button data-by="Sam" aria-pressed="${S.by==='Sam'}">Sam</button></div></div>
+   <p class="sub">Hidden from ${g.f}. Today, Nov 21.</p>
+   <button class="btn pri block" data-save-buy>Save and update summary</button>`);
+}
+function sheetShare(){
+  const tabs = [['text','Text','msg'],['pdf','PDF','doc'],['card','Image card','img'],['link','Web link','globe'],['user','Gift Log user','users']];
+  const items = MINE.map(m=>`• ${m.t} (${m.p})`).join('\n');
+  const panes = {
+   text:`<pre style="white-space:pre-wrap;background:var(--a-fill);border-radius:12px;padding:12px;font:.85rem/1.5 var(--font);margin:0 0 10px">David’s wish list\n${items}</pre><button class="btn pri block" data-toast="Opens Messages">${ic('msg')} Send in Messages</button>`,
+   pdf:`<div class="card" style="font-family:var(--serif)"><b style="font-size:1.3rem">David’s wish list</b><hr style="border:0;border-top:2px solid var(--a-ink);margin:8px 0">${MINE.map(m=>`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${m.t}</span><span>${m.p}</span></div>`).join('')}</div><button class="btn pri block" style="margin-top:10px" data-toast="PDF ready to print">${ic('doc')} Share PDF (Pro themes)</button>`,
+   card:`<div class="wishcard"><span style="font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85">Wish list</span><h3>David’s Christmas list</h3><ul>${MINE.slice(0,3).map(m=>`<li>${m.t}</li>`).join('')}</ul><span style="font-size:.75rem;opacity:.85">+ 1 more · made with Gift Log</span></div><button class="btn pri block" style="margin-top:10px" data-toast="Image card saved">${ic('img')} Share image</button>`,
+   link:`<div class="card"><b>Read-only web link</b><p class="sub" style="margin:4px 0 8px">Anyone with the link can see this list, no app needed. Turn it off any time.</p><div class="url" style="background:var(--a-fill);border-radius:10px;padding:10px 12px;font:.8rem var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">giftlog.app/l/7Kq2x9</div></div><button class="btn pri block" style="margin-top:10px" data-toast="Link copied">${ic('link')} Copy link</button><p class="disc">Planned for a later release. Evaluating hosting cost and privacy.</p>`,
+   user:`<div class="card"><b>Share with a Gift Log user</b><div class="field" style="margin:10px 0 0"><label>Can</label><div class="seg" role="group" aria-label="Permission"><button aria-pressed="true">View + reserve</button><button aria-pressed="false">Co-edit</button></div></div><p class="sub" style="margin:8px 0 0">Reserving keeps two relatives from buying the same thing, and you don’t see who reserved what.</p></div><button class="btn pri block" style="margin-top:10px" data-toast="Invite sent in Messages">${ic('share')} Invite</button>`
+  };
+  return sheetWrap('Share my list',`
+   <div class="seg" role="tablist" aria-label="Share format" style="margin-bottom:12px;overflow-x:auto">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${S.shareTab===k}" data-share="${k}" aria-pressed="${S.shareTab===k}" style="white-space:nowrap">${l}</button>`).join('')}</div>${panes[S.shareTab]}`);
+}
+
+/* ============ render + events ============ */
+function renderNav(){
+  $('#scenes').innerHTML = SCENES.map(([id,l])=>`<button data-scene="${id}" aria-current="${S.scene===id}">${l}</button>`).join('');
+  const cur = SCENES.find(s=>s[0]===S.scene); $('#noteH').textContent = cur[1]; $('#noteP').textContent = cur[2];
+  const tab = {welcome:'',add:'shop',ext:'shop',pro:'wish',kid:'wish'}[S.scene] ?? S.scene;
+  const tabs = S.scene==='kid' ? [['kid','My list','gift'],['wish','Parent','lock']] : TABS;
+  $('#tabbar').innerHTML = (S.scene==='welcome'||S.scene==='ext') ? '' : tabs.map(([id,l,i])=>`<button data-tab="${id}" aria-current="${(S.scene==='kid'&&id==='kid')||tab===id?'page':'false'}">${ic(i)}${l}</button>`).join('');
+}
+function render(keep){
+  const scr = $('#screen'), y = scr.scrollTop;
+  const body = {welcome,home,summary,shop,people,wish,kid,ext,pro,add:shop}[S.scene]();
+  scr.innerHTML = body;
+  let ov = '';
+  if (S.sheet==='add') ov = sheetAdd(); else if (S.sheet==='find') ov = sheetFind(); else if (S.sheet==='buy') ov = sheetBuy(); else if (S.sheet==='share') ov = sheetShare();
+  $('#overlay').innerHTML = ov;
+  $('#device').dataset.theme = S.theme;
+  renderNav();
+  if (keep) scr.scrollTop = y;
+}
+function go(scene){ S.scene = scene; S.sheet = null; if (scene==='add') S.sheet='add'; S.newId=null; render(false); $('#screen').scrollTop = 0; }
+function toast(m){ const t=$('#toast'); t.innerHTML=`<div class="toast">${m}</div>`; clearTimeout(toast.h); toast.h=setTimeout(()=>t.innerHTML='',2000); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a, [data-close]'); if (!t) return;
+  const d = t.dataset;
+  if (d.scene) return go(d.scene);
+  if (d.tab) return go(d.tab);
+  if (d.go) return go(d.go);
+  if (d.themeSet) { S.theme = d.themeSet; return render(true); }
+  if (d.view) { S.view = d.view; return render(true); }
+  if (d.filter) { S.filter = d.filter; return render(true); }
+  if (d.who) { S.who = d.who; return render(true); }
+  if (d.whoGo) { S.who = d.whoGo; S.filter='all'; return go('shop'); }
+  if (d.onb) { if (S.onb<2) { S.onb++; return render(false); } S.onb=0; return go('home'); }
+  if (d.sheet) { S.sheet = d.sheet; S.edit=null; return render(true); }
+  if (d.find) { S.find = +d.find; S.sheet='find'; return render(true); }
+  if (d.findNew !== undefined) { S.find = null; S.sheet='find'; return render(true); }
+  if (d.buy) { S.pv = +d.buy; S.by='You'; S.sheet='buy'; return render(true); }
+  if (d.by) { S.by = d.by; const keep=$('#pp').value, st=$('#ps').value; render(true); $('#pp').value=keep; $('#ps').value=st; return; }
+  if (d.saveBuy !== undefined) {
+    const g = G.find(x=>x.id===S.pv), price = parseFloat($('#pp').value);
+    if (!(price>=0)) { $('#pp').setAttribute('aria-invalid','true'); return toast('Enter the price you paid'); }
+    g.s='purchased'; g.paid=price; g.store=$('#ps').value; g.by=S.by||'You';
+    ACT.unshift({t:`You marked ${g.t} purchased`,w:'Just now'}); S.sheet=null; S.newId=g.id; render(true);
+    return toast(`Logged ${fmt2(price)}. Summary updated.`);
+  }
+  if (d.wrap) { const g=G.find(x=>x.id===+d.wrap); g.s = g.s==='wrapped'?'given':'wrapped'; render(true); return toast(`Marked ${g.s}`); }
+  if (d.status) { t.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t)); S.draftStatus=d.status; return; }
+  if (d.saveGift !== undefined) {
+    const title = $('#gt').value.trim(); if (!title) { $('#gt').setAttribute('aria-invalid','true'); $('#gt').focus(); return toast('Give it a title'); }
+    const id = nextId++; G.unshift({id,t:title,f:$('#gf').value,s:S.draftStatus||'planned',est:parseFloat($('#ge').value)||0,h:true});
+    ACT.unshift({t:`You added ${title} for ${$('#gf').value}`,w:'Just now'}); S.draftStatus=null; S.sheet=null; S.scene='shop'; S.newId=id; render(false); return toast('Added. Sam sees it now.');
+  }
+  if (d.share) { S.shareTab = d.share; return render(true); }
+  if (d.demoSync !== undefined) {
+    const id = nextId++; G.unshift({id,t:'Dinosaur puzzle',f:'Jake',s:'idea',est:18,h:true,by:'Sam'});
+    ACT.unshift({t:'Sam added an idea: Dinosaur puzzle (Jake)',w:'Just now'}); S.newId=id; render(true); return toast('Sam added an idea for Jake');
+  }
+  if (d.extSave !== undefined) { const id=nextId++; G.unshift({id,t:$('#et').value,f:$('#ef').value,s:'idea',est:49.99,h:true}); S.newId=id; ACT.unshift({t:`You saved ${$('#et').value} from Safari`,w:'Just now'}); go('shop'); return toast('Saved to Gift Log'); }
+  if (d.toast) return toast(d.toast);
+  if (d.close !== undefined && (t.tagName==='BUTTON' || !e.target.closest('[data-stop]'))) { S.sheet=null; if (S.scene==='add') S.scene='shop'; return render(true); }
+});
+document.addEventListener('keydown', e => { if (e.key==='Escape' && S.sheet) { S.sheet=null; if (S.scene==='add') S.scene='shop'; render(true); } });
+render(false);
+</script>
+</body>
+</html>

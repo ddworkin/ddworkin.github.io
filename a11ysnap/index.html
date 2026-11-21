@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A11y Snap: Concept Mockup</title>
+<meta name="description" content="Interactive concept mockup of A11y Snap, a contrast spot-checker for screenshots and live pages.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314161a'/%3E%3Cpath d='M16 6a10 10 0 000 20z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --page-bg:#f3f1ec; --page-ink:#15171c; --page-muted:#565a63; --page-rule:#dcd9d1; --page-card:#fff; --page-accent:#1b3fd6;
+  color-scheme: light dark;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --page-bg:#0f1115; --page-ink:#eceef2; --page-muted:#a4a9b4; --page-rule:#262a33; --page-card:#171a21; --page-accent:#8aa4ff; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page-bg);color:var(--page-ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--page-accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--page-accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--page-card);padding:8px 12px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+
+/* ---------- page chrome ---------- */
+.banner{background:var(--page-ink);color:var(--page-bg);text-align:center;font-size:.85rem;padding:8px 16px}
+.wrap{max-width:1120px;margin-inline:auto;padding:24px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.wrap>*{min-width:0}
+.wrap{grid-template-areas:'intro' 'stage' 'feats'}
+.intro h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+.intro .say{color:var(--page-muted);font-size:.95rem;margin:0 0 12px}
+.intro p.lead{font-size:1.1rem;margin:0 0 16px;max-width:46ch}
+.scenes{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -16px;padding-inline:16px;scrollbar-width:thin}
+.scenes button{flex:none;border:1px solid var(--page-rule);background:var(--page-card);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}
+.scenes button[aria-current="true"]{background:var(--page-ink);color:var(--page-bg);border-color:var(--page-ink)}
+.note{background:var(--page-card);border:1px solid var(--page-rule);border-radius:14px;padding:14px 16px;margin-top:14px}
+.note h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--page-muted);margin:0 0 4px}
+.note p{margin:0}
+.feats{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.95rem}
+.feats li{display:flex;gap:10px}
+.feats li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--page-accent);margin-top:.5em}
+.feats small{color:var(--page-muted)}
+.fine{font-size:.85rem;color:var(--page-muted);margin-top:20px}
+.stage{display:flex;justify-content:center}
+
+/* ---------- phone ---------- */
+.device{width:100%;max-width:390px;background:var(--a-bg);color:var(--a-ink);border-radius:0;overflow:hidden;position:relative;display:flex;flex-direction:column;min-height:640px;border:1px solid var(--page-rule)}
+.app{--a-bg:#f6f6f3;--a-surface:#fff;--a-ink:#14161a;--a-muted:#5b606a;--a-rule:#e2e1dc;--a-accent:#1b4dff;--a-on-accent:#fff;--a-pass:#0a7a3d;--a-fail:#c21f33;--a-warn:#8a5300;--a-pass-bg:#e3f4ea;--a-fail-bg:#fbe6e9;--a-warn-bg:#fbf0dc;--a-fill:#ecebe6}
+.app[data-theme="dark"]{--a-bg:#0d0f13;--a-surface:#171a20;--a-ink:#f1f2f4;--a-muted:#a3a8b3;--a-rule:#2a2e37;--a-accent:#8aa4ff;--a-on-accent:#0d0f13;--a-pass:#4cd08a;--a-fail:#ff7a89;--a-warn:#f0b44c;--a-pass-bg:#10281c;--a-fail-bg:#2f1519;--a-warn-bg:#2d2310;--a-fill:#20242c}
+@media (min-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr) 420px;grid-template-areas:'intro stage' 'feats stage';grid-template-rows:auto 1fr;align-items:start;gap:56px;padding-top:40px}
+  .intro{grid-area:intro}.stage{grid-area:stage;align-self:start;position:sticky;top:24px}.featsec{grid-area:feats}
+  .scenes{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+  .device{height:812px;border-radius:44px;border:10px solid #14161a;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);max-width:390px}
+}
+.statusbar{display:none;justify-content:space-between;padding:14px 26px 6px;font-size:.8rem;font-weight:600}
+@media (min-width:900px){.statusbar{display:flex}}
+.screen{flex:1;overflow:auto;padding:8px 16px 24px;-webkit-overflow-scrolling:touch}
+@media (max-width:899px){.screen{overflow:visible}}
+.navtitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 12px}
+.navtitle h2{font-size:1.9rem;letter-spacing:-.02em;margin:0;line-height:1.1}
+.sub{color:var(--a-muted);font-size:.9rem;margin:0 0 14px}
+.tabbar{display:flex;border-top:1px solid var(--a-rule);background:var(--a-surface);padding:4px 4px calc(6px + env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:5}
+.tabbar button{flex:1;background:none;border:0;display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:52px;font-size:.7rem;font-weight:600;color:var(--a-muted);border-radius:10px}
+.tabbar button[aria-current="page"]{color:var(--a-accent)}
+.tabbar svg{width:24px;height:24px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--a-surface);border:1px solid var(--a-rule);border-radius:16px;padding:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--a-rule);background:var(--a-surface);color:var(--a-ink);font-weight:600}
+.btn.pri{background:var(--a-accent);color:var(--a-on-accent);border-color:transparent}
+.btn.block{display:flex;width:100%}
+.btn.sm{white-space:nowrap;min-height:40px;padding:0 12px;font-size:.9rem;border-radius:12px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--a-fill);color:var(--a-ink)}
+.chip.pass{background:var(--a-pass-bg);color:var(--a-pass)}
+.chip.fail{background:var(--a-fail-bg);color:var(--a-fail)}
+.chip.warn{background:var(--a-warn-bg);color:var(--a-warn)}
+.chip.pro{background:var(--a-accent);color:var(--a-on-accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:grid;gap:8px;text-align:left;padding:14px;border-radius:16px;background:var(--a-surface);border:1px solid var(--a-rule);min-height:96px;align-content:start}
+.tile .ic{width:36px;height:36px;border-radius:10px;background:var(--a-fill);display:grid;place-items:center;color:var(--a-accent)}
+.tile b{display:block;font-size:.95rem}.tile span.d{font-size:.78rem;color:var(--a-muted)}
+.tile[disabled]{opacity:.6;cursor:default}
+.sec{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--a-muted);margin:20px 4px 8px;font-weight:700}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--a-rule)}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1;min-width:0}
+.row b{display:block;font-size:.95rem}.row small{color:var(--a-muted)}
+.thumb{width:46px;height:62px;border-radius:8px;border:1px solid var(--a-rule);flex:none;display:grid;align-content:start;gap:3px;padding:5px;overflow:hidden}
+.thumb i{display:block;height:5px;border-radius:2px;background:currentColor;opacity:.8}
+.meter{height:8px;border-radius:99px;background:var(--a-fill);overflow:hidden}.meter>span{display:block;height:100%;background:var(--a-accent);border-radius:99px}
+.seg{display:flex;background:var(--a-fill);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:36px;font-size:.82rem;font-weight:600;color:var(--a-muted);padding:0 8px}
+.seg button[aria-pressed="true"]{background:var(--a-surface);color:var(--a-ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+
+/* screenshot canvas */
+.shotwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--a-rule);background:#000}
+.shot{position:relative;aspect-ratio:9/15;width:100%;background:var(--s-bg);font-size:calc(var(--shotw,340px) / 340 * 11.5px);color:var(--s-title);overflow:hidden}
+.shot>*{position:absolute;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+.shot .t{font-weight:700;font-size:1.65em;line-height:1.1;white-space:normal;align-items:flex-start}
+.shot .field{border:2px solid var(--s-input);border-radius:6px;padding-inline:8px;color:var(--s-sub)}
+.shot .cta{border-radius:8px;justify-content:center;font-weight:700;background:var(--s-ctabg);color:var(--s-ctafg)}
+.shot .grad{background:linear-gradient(120deg,#ff9a5a,#ffd36b);color:#fff;font-weight:800;font-size:1.3em;padding-inline:12px;border-radius:10px}
+.shot .foot{background:var(--s-footbg);color:var(--s-footfg);padding-inline:6%}
+.marks{position:absolute;inset:0;pointer-events:none}
+.mark{position:absolute;border:2px solid;border-radius:6px;pointer-events:auto;background:transparent;padding:0}
+.mark>span{position:absolute;top:-10px;right:4px;font:700 10px/1 var(--font);padding:3px 5px;border-radius:99px;color:#fff;white-space:nowrap}
+.mark.fail{border-color:#e0314a}.mark.fail>span{background:#c21f33}
+.mark.pass{border-color:#18a35c}.mark.pass>span{background:#0a7a3d}
+.mark.manual{border-color:#d68a00;border-style:dashed}.mark.manual>span{background:#8a5300}
+.mark[aria-pressed="true"]{box-shadow:0 0 0 3px #1b4dff}
+.mark:focus-visible{outline:3px solid #1b4dff;outline-offset:2px}
+
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end}
+.sheet{background:var(--a-bg);border-radius:22px 22px 0 0;max-height:92%;overflow:auto;padding:8px 16px 28px;width:100%;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--a-rule);margin:4px auto 10px}
+.swatch{border-radius:16px;padding:18px;display:grid;gap:4px;border:1px solid var(--a-rule)}
+.ratio{font-size:3rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.hex{font-family:var(--mono);font-size:.82rem}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.checks div{border-radius:12px;padding:8px 10px;font-size:.8rem;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--a-accent);min-height:32px}
+pre.code{background:#0d0f13;color:#e8eaee;border-radius:12px;padding:12px;font:.78rem/1.5 var(--mono);overflow:auto;margin:8px 0;white-space:pre}
+.url{display:flex;align-items:center;gap:8px;background:var(--a-fill);border-radius:12px;padding:0 12px;min-height:44px;font-size:.9rem}
+.toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:var(--a-ink);color:var(--a-bg);padding:10px 16px;border-radius:99px;font-size:.85rem;font-weight:600;z-index:20;white-space:nowrap}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.share{position:absolute;inset:auto 0 0 0;background:var(--a-bg);border-radius:20px 20px 0 0;padding:14px 16px 22px;animation:up .25s ease-out}
+.appicons{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 12px}
+.appicons div{flex:none;width:62px;text-align:center;font-size:.68rem;color:var(--a-muted)}
+.appicons i{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--a-fill);margin-bottom:4px;color:var(--a-ink)}
+.appicons .me i{background:var(--a-accent);color:var(--a-on-accent)}
+.report-head{border-bottom:2px solid var(--a-ink);padding-bottom:10px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--a-muted);padding:6px 4px;border-bottom:1px solid var(--a-rule)}
+td{padding:8px 4px;border-bottom:1px solid var(--a-rule);vertical-align:top}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--a-rule);vertical-align:-2px;margin-right:4px}
+.disc{font-size:.75rem;color:var(--a-muted);margin-top:14px}
+.empty{text-align:center;padding:36px 12px;color:var(--a-muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<a class="skip" href="#device">Skip to the mockup</a>
+<div class="banner" role="note">Concept mockup, not a shipping app. The contrast math is real; the screenshots and audits are made up.</div>
+
+<div class="wrap">
+  <section class="intro" aria-labelledby="h">
+    <h1 id="h">A11y Snap</h1>
+    <p class="say">Pronounced “alley snap.” (a11y: a, 11 letters, y.)</p>
+    <p class="lead">Contrast spot-checks for text and UI, from screenshots, photos, and live pages. On device. Screenshot in, pass or fail out, with a fix you can copy.</p>
+
+    <nav aria-label="Mockup scenes"><div class="scenes" id="scenes"></div></nav>
+    <div class="note" aria-live="polite"><h2 id="noteH"></h2><p id="noteP"></p></div>
+
+  </section>
+
+  <div class="stage">
+    <div class="device app" id="device" data-theme="light" role="region" aria-label="A11y Snap prototype">
+      <div class="statusbar" aria-hidden="true"><span>9:41</span><span>●●● 5G ▮</span></div>
+      <main class="screen" id="screen" tabindex="-1"></main>
+      <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
+      <div id="overlay"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <section class="featsec" aria-label="Everything in this concept">
+    <ul class="feats">
+      <li><span>Share extension <small>from Safari, Photos, Figma, Slack</small></span></li>
+      <li><span>Auto text detection <small>Vision finds text; you correct it</small></span></li>
+      <li><span>Manual pair sampling <small>the trusted fallback on gradients</small></span></li>
+      <li><span>WCAG 1.4.3 text and 1.4.11 UI contrast <small>AA, AAA, large text</small></span></li>
+      <li><span>In-app browser viewport scan <small>reads computed styles on device</small></span></li>
+      <li><span>Light and dark page audits <small>via the page’s own prefers-color-scheme</small></span></li>
+      <li><span>Nudge to pass <small>live slider, copy CSS, SwiftUI, Tailwind</small></span></li>
+      <li><span>Color-blind preview and PDF report <small>Pro</small></span></li>
+    </ul>
+    <p class="fine">Automated sampling only. Manual review is required for compliance. Not a WCAG audit or legal advice.</p>
+  </section>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="f-protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+    <filter id="f-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+    <filter id="f-tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+  </defs>
+</svg>
+
+<script>
+"use strict";
+/* ============ WCAG math (real) ============ */
+const hex2rgb = h => { h = h.replace('#',''); const n = parseInt(h,16); return [(n>>16)&255,(n>>8)&255,n&255]; };
+const rgb2hex = c => '#' + c.map(v => Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('').toUpperCase();
+const lin = v => { v/=255; return v <= .04045 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); };
+const lum = h => { const [r,g,b] = hex2rgb(h); return .2126*lin(r)+.7152*lin(g)+.0722*lin(b); };
+const ratio = (a,b) => { const x=lum(a), y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+const mix = (h,t,p) => { const a=hex2rgb(h), b=hex2rgb(t); return rgb2hex(a.map((v,i)=>v+(b[i]-v)*p)); };
+/** Smallest shift of fg toward black or white that reaches `target` against bg. */
+function nudgeToPass(fg,bg,target){
+  let best=null;
+  for (const end of ['#000000','#FFFFFF']){
+    for (let p=0;p<=1.0001;p+=.01){ const c=mix(fg,end,p); if (ratio(c,bg)>=target){ if(!best||p<best.p) best={p,c}; break; } }
+  }
+  return best ? best.c : fg;
+}
+const level = (r,large) => large ? (r>=4.5?'AAA':r>=3?'AA':'Fail') : (r>=7?'AAA':r>=4.5?'AA':'Fail');
+
+/* ============ made-up screenshot data ============ */
+const PAL = {
+  light:{bg:'#FFFFFF',title:'#0F172A',sub:'#9AA0A8',ctabg:'#8FB8FF',ctafg:'#FFFFFF',link:'#6B8CFF',footbg:'#F1F2F4',footfg:'#7A7F87',price:'#1A7F4B',icon:'#C4C7CC',input:'#D0D3D8'},
+  dark:{bg:'#101216',title:'#F5F6F8',sub:'#5F6672',ctabg:'#2F5BFF',ctafg:'#0A0A0A',link:'#3A4FB8',footbg:'#1A1D23',footfg:'#6C727D',price:'#3DDC84',icon:'#3A3F48',input:'#2B2F37'}
+};
+const PAIRS = [
+  {id:'title',label:'Headline',kind:'text',fg:'title',bg:'bg',large:true,box:[6,10,88,13]},
+  {id:'sub',label:'Hero subtitle',kind:'text',fg:'sub',bg:'bg',large:false,box:[6,24,88,8]},
+  {id:'cta',label:'“Get started” button text',kind:'text',fg:'ctafg',bg:'ctabg',large:false,box:[6,35,48,8]},
+  {id:'link',label:'“Learn more” link',kind:'text',fg:'link',bg:'bg',large:false,box:[60,36,34,6]},
+  {id:'icon',label:'Search icon',kind:'ui',fg:'icon',bg:'bg',large:false,box:[83,2.5,10,5]},
+  {id:'input',label:'Email field border',kind:'ui',fg:'input',bg:'bg',large:false,box:[6,46,88,8]},
+  {id:'grad',label:'Gradient banner text',kind:'manual',box:[6,57,88,14]},
+  {id:'price',label:'Price',kind:'text',fg:'price',bg:'bg',large:false,box:[6,74,40,5]},
+  {id:'foot',label:'Footer note',kind:'text',fg:'footfg',bg:'footbg',large:false,box:[0,89,100,11]}
+];
+const need = p => p.kind==='ui' ? 3 : (p.large?3:4.5);
+function compute(mode){
+  const P = PAL[mode];
+  return PAIRS.map(p => {
+    if (p.kind==='manual') return {...p,status:'manual',r:null};
+    const r = ratio(P[p.fg],P[p.bg]);
+    return {...p,r,fgHex:P[p.fg],bgHex:P[p.bg],status:r>=need(p)?'pass':'fail'};
+  });
+}
+
+/* ============ state ============ */
+const S = {scene:'home',theme:'light',shotMode:'light',sel:null,sim:'none',browserMode:'system',scanned:false,scanning:false,exp:'css',large:null,adjust:'fg',shift:null};
+const $ = s => document.querySelector(s);
+const ICON = {
+  home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  doc:'<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
+  camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  clip:'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2"/>',
+  share:'<path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  scan:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  fwd:'<path d="M9 5l7 7-7 7"/>',
+  reload:'<path d="M20 12a8 8 0 10-2.3 5.6M20 5v5h-5"/>'
+};
+const ic = (n,cls='i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+
+const SCENES = [
+  ['home','Home','Recents, import options, and the monthly free-audit meter. The Share extension is the headline way in: nobody types a URL for their own work in progress.'],
+  ['share','Share extension','Screenshot anything, then Share to A11y Snap. The extension downsamples the image and hands it to the app; analysis runs in the app, not in the memory-limited extension.'],
+  ['audit','Image audit','Vision finds text regions and samples colors. Tap a marker for the pair. Gradient text is flagged for a manual check instead of guessing. Toggle the screenshot’s own light and dark versions.'],
+  ['pair','Pair detail','Live ratio, AA and AAA for normal and large text, 1.4.11 for UI parts, a nudge slider that finds the smallest change to pass, and one-tap token exports.'],
+  ['browser','Browser scan','A WKWebView reads computed styles for visible elements only. Light, Dark, or System sets the page’s appearance. Known blind spots are listed, not hidden.'],
+  ['report','Report (Pro)','Light and dark results side by side, color-blind preview, and a one-page PDF to attach to a release checklist.']
+];
+const TABS = [['home','Home','home'],['audit','Audit','image'],['browser','Browser','globe'],['report','Report','doc']];
+
+/* ============ shared fragments ============ */
+function shotHTML(mode,{marks=true,filter=''}={}){
+  const P = PAL[mode], res = compute(mode);
+  const st = Object.entries(P).map(([k,v])=>`--s-${k}:${v}`).join(';');
+  const pos = b => `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%`;
+  const el = `
+   <div style="${pos([6,2.5,30,5])};font-weight:800;color:var(--s-title)">Harbor</div>
+   <div style="${pos([83,2.5,10,5])};justify-content:center;color:var(--s-icon)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></div>
+   <div class="t" style="${pos(PAIRS[0].box)}">Slow mornings, shipped faster</div>
+   <div style="${pos(PAIRS[1].box)};color:var(--s-sub);white-space:normal;align-items:flex-start">Calm tools for small teams who ship on Fridays.</div>
+   <div class="cta" style="${pos(PAIRS[2].box)}">Get started</div>
+   <div style="${pos(PAIRS[3].box)};color:var(--s-link);font-weight:600;text-decoration:underline">Learn more</div>
+   <div class="field" style="${pos(PAIRS[5].box)}">you@example.com</div>
+   <div class="grad" style="${pos(PAIRS[6].box)}">Free for your first 5 seats</div>
+   <div style="${pos(PAIRS[7].box)};color:var(--s-price);font-weight:700;font-size:1.3em">$12 / seat</div>
+   <div class="foot" style="${pos(PAIRS[8].box)}">© 2026 Harbor Labs. All rights reserved.</div>`;
+  const mk = marks ? `<div class="marks">${res.map(p=>`<button class="mark ${p.status}" style="${pos(p.box)}" data-pair="${p.id}" aria-pressed="${S.sel===p.id}" aria-label="${p.label}: ${p.status==='manual'?'needs manual check':p.r.toFixed(2)+' to 1, '+p.status}"><span>${p.status==='manual'?'Manual':p.r.toFixed(1)+':1'}</span></button>`).join('')}</div>` : '';
+  return `<div class="shotwrap"><div class="shot" style="${st};${filter}" role="img" aria-label="Sample screenshot of a landing page, ${mode} appearance">${el}</div>${mk}</div>`;
+}
+function summary(mode){
+  const r = compute(mode); const f = r.filter(p=>p.status==='fail').length, m = r.filter(p=>p.status==='manual').length, ok = r.filter(p=>p.status==='pass').length;
+  return {f,m,ok,total:r.length};
+}
+function toast(msg){ const t=$('#toast'); t.innerHTML=`<div class="toast">${msg}</div>`; clearTimeout(toast.h); toast.h=setTimeout(()=>t.innerHTML='',1800); }
+function themeSeg(){ return `<div class="seg" role="group" aria-label="App appearance" style="width:150px"><button data-theme-set="light" aria-pressed="${S.theme==='light'}">Light</button><button data-theme-set="dark" aria-pressed="${S.theme==='dark'}">Dark</button></div>`; }
+
+/* ============ screens ============ */
+function home(){
+  return `
+  <div class="navtitle"><h2>A11y Snap</h2>${themeSeg()}</div>
+  <p class="sub">Is the text on this screen readable?</p>
+  <button class="card" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center;margin-bottom:10px" data-go="share">
+    <span class="tile" style="min-height:0;padding:0;width:40px;height:40px;place-items:center;border:0"><span class="ic">${ic('share')}</span></span>
+    <span><b style="display:block">Tip: Share any screenshot here</b><small style="color:var(--a-muted)">Safari, Photos, Figma, Slack, Mail → Share → A11y Snap</small></span>
+  </button>
+  <div class="grid2">
+    <button class="tile" data-go="audit"><span class="ic">${ic('image')}</span><span><b>Import</b><span class="d">Photos or Files</span></span></button>
+    <button class="tile" data-go="audit"><span class="ic">${ic('clip')}</span><span><b>Paste</b><span class="d">Image from clipboard</span></span></button>
+    <button class="tile" data-go="browser"><span class="ic">${ic('globe')}</span><span><b>Browser</b><span class="d">Scan a live page</span></span></button>
+    <button class="tile" disabled><span class="ic">${ic('camera')}</span><span><b>Camera</b><span class="d">Signs and posters · v1.1</span></span></button>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div style="display:flex;justify-content:space-between;font-size:.9rem"><b>Free audits this month</b><span>7 of 10 left</span></div>
+    <div class="meter" style="margin:8px 0" role="img" aria-label="7 of 10 free audits left"><span style="width:70%"></span></div>
+    <div style="display:flex;gap:10px;align-items:center;justify-content:space-between"><small style="color:var(--a-muted)">Pro: unlimited, PDF reports, light + dark, color-blind preview</small><button class="btn sm pri" data-toast="Paywall opens here">Go Pro</button></div>
+  </div>
+  <div class="sec">Recent audits</div>
+  <div class="card" style="padding:4px 14px">
+    ${[['Harbor landing page','staging.harborlabs.dev','light',4],['Onboarding, step 2','Screenshot · Nov 19','dark',1],['Conference signage','Photo · Nov 14','light',0]].map(([a,b,m,f],i)=>`
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-go="audit" data-mode="${m}">
+      <span class="thumb" style="background:${PAL[m].bg};color:${PAL[m].sub}"><i style="width:80%"></i><i style="width:55%"></i><i style="width:70%;background:${PAL[m].ctabg}"></i></span>
+      <span class="grow"><b>${a}</b><small>${b}</small></span>
+      <span class="chip ${f?'fail':'pass'}">${f?f+' fail':'All pass'}</span>
+    </button>`).join('')}
+  </div>
+  <p class="disc">Automated contrast sampling only. Manual review is required for compliance.</p>`;
+}
+
+function audit(){
+  const sm = summary(S.shotMode);
+  const list = compute(S.shotMode).slice().sort((a,b)=>({fail:0,manual:1,pass:2}[a.status]-{fail:0,manual:1,pass:2}[b.status]));
+  return `
+  <div class="navtitle"><h2>Audit</h2><button class="btn sm" data-toast="Share PNG with overlays">${ic('share')} Share</button></div>
+  <div class="seg" role="group" aria-label="Screenshot appearance" style="margin-bottom:10px">
+    <button data-shot="light" aria-pressed="${S.shotMode==='light'}">Light version</button>
+    <button data-shot="dark" aria-pressed="${S.shotMode==='dark'}">Dark version</button>
+  </div>
+  ${shotHTML(S.shotMode)}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px" aria-live="polite">
+    <span class="chip fail">${sm.f} fail</span><span class="chip warn">${sm.m} manual</span><span class="chip pass">${sm.ok} pass</span>
+  </div>
+  <p class="sub" style="margin:0 0 6px">Tap a marker or a row. Dashed outlines sit on gradients or images, where auto sampling can be wrong.</p>
+  <div class="card" style="padding:4px 14px">
+  ${list.map(p=>`<button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-pair="${p.id}">
+     <span class="grow"><b>${p.label}</b><small>${p.kind==='ui'?'UI part · needs 3:1':p.kind==='manual'?'Sample it by hand':(p.large?'Large text · needs 3:1':'Text · needs 4.5:1')}</small></span>
+     ${p.status==='manual'?'<span class="chip warn">Manual</span>':`<span class="chip ${p.status}">${p.r.toFixed(2)}:1 ${p.status==='pass'?'✓':'✕'}</span>`}
+  </button>`).join('')}
+  </div>
+  <button class="btn block" style="margin-top:12px" data-toast="Tap the foreground, then the background, on the frozen image">${ic('scan')} Add a pair by hand</button>
+  <p class="disc">Automated contrast sampling only. Manual review is required for compliance.</p>`;
+}
+
+function browser(){
+  const mode = S.browserMode==='system' ? (S.theme) : S.browserMode;
+  const sm = summary(mode);
+  return `
+  <div class="navtitle"><h2>Browser</h2><span class="chip pro">Dual audit: Pro</span></div>
+  <div class="url">${ic('back')}${ic('fwd')}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem" aria-label="Address">staging.harborlabs.dev</span>${ic('reload')}</div>
+  <div class="seg" role="group" aria-label="Page appearance" style="margin:10px 0">
+    ${['light','dark','system'].map(m=>`<button data-bmode="${m}" aria-pressed="${S.browserMode===m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}
+  </div>
+  ${shotHTML(mode,{marks:S.scanned})}
+  <div style="margin-top:12px">
+  ${S.scanning ? `<div class="card" role="status"><b>Reading styles…</b><div class="meter" style="margin-top:8px"><span style="width:60%"></span></div></div>`
+   : S.scanned ? `<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><span class="chip fail">${sm.f} fail</span><span class="chip warn">${sm.m} manual</span><span class="chip pass">${sm.ok} pass</span></div>
+       <small style="color:var(--a-muted)">Read 41 visible elements as the <b>${mode}</b> page. Skipped: 1 canvas, 1 cross-origin iframe, 1 gradient. Scroll and scan again to cover more of the page.</small>
+       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm pri" style="flex:1" data-go="audit" data-mode="${mode}">Open full audit</button><button class="btn sm" style="flex:1" data-toast="Saved a ${mode === 'light' ? 'dark' : 'light'} capture too (Pro)">Light + dark</button></div></div>`
+   : `<button class="btn pri block" data-scan>${ic('scan')} Scan viewport</button><p class="sub" style="margin-top:8px">Audits only what is on screen. Sites with their own theme toggle: tap it, then scan again.</p>`}
+  </div>
+  <p class="disc">Page content is read on device and never uploaded.</p>`;
+}
+
+function report(){
+  const L = summary('light'), D = summary('dark');
+  const fails = compute('light').filter(p=>p.status==='fail');
+  const filt = S.sim==='none' ? '' : `filter:url(#f-${S.sim})`;
+  return `
+  <div class="navtitle"><h2>Report</h2><span class="chip pro">Pro</span></div>
+  <div class="card">
+    <div class="report-head"><b style="font-size:1.05rem">Contrast report</b><br><small style="color:var(--a-muted)">staging.harborlabs.dev · Nov 21, 2026 · Release 2.4</small></div>
+    <div class="grid2">
+      <div><div class="sec" style="margin:0 0 4px">Light</div><span class="ratio" style="font-size:2rem">${L.f}</span> <small>fail of ${L.total}</small></div>
+      <div><div class="sec" style="margin:0 0 4px">Dark</div><span class="ratio" style="font-size:2rem">${D.f}</span> <small>fail of ${D.total}</small></div>
+    </div>
+    <div class="sec">Failing in light, with a suggested fix</div>
+    <table><thead><tr><th>Item</th><th>Ratio</th><th>Fix</th></tr></thead><tbody>
+    ${fails.map(p=>{const fix=nudgeToPass(p.fgHex,p.bgHex,need(p));return `<tr><td>${p.label}</td><td>${p.r.toFixed(2)}</td><td><span class="sw" style="background:${p.fgHex}"></span>→<span class="sw" style="background:${fix};margin-left:4px"></span><span class="hex">${fix}</span></td></tr>`}).join('')}
+    </tbody></table>
+    <p class="disc">Automated contrast sampling only. Manual review is required for compliance. ${L.m} item(s) on gradients were not auto-checked.</p>
+  </div>
+  <div class="sec">Color-blind preview</div>
+  <div class="seg" role="group" aria-label="Simulation" style="margin-bottom:10px">
+    ${[['none','Normal'],['protanopia','Protan'],['deuteranopia','Deutan'],['tritanopia','Tritan']].map(([k,l])=>`<button data-sim="${k}" aria-pressed="${S.sim===k}">${l}</button>`).join('')}
+  </div>
+  ${shotHTML('light',{marks:false,filter:filt})}
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn pri" style="flex:1" data-toast="PDF ready to share">${ic('doc')} Export PDF</button><button class="btn" style="flex:1" data-toast="PNG with overlays saved">${ic('share')} PNG</button></div>`;
+}
+
+function shareScene(){
+  return `
+  <div style="position:relative;margin:-8px -16px -24px;min-height:660px;background:#e9ecf1;color:#14161a;overflow:hidden">
+    <div style="padding:14px 16px;font:600 .8rem var(--font);display:flex;justify-content:space-between"><span>Safari · staging.harborlabs.dev</span><span>Screenshot taken</span></div>
+    <div style="padding:0 16px">${shotHTML('light',{marks:false})}</div>
+    <div class="dim"></div>
+    <div class="share" style="background:#f6f6f3;color:#14161a" role="dialog" aria-label="Share sheet">
+      <div class="grab"></div>
+      <div class="appicons" aria-label="Share targets">
+        <div><i>${ic('copy')}</i>Copy</div><div><i>${ic('doc')}</i>Notes</div>
+        <div class="me"><i>${ic('scan')}</i><b style="color:#14161a">A11y Snap</b></div>
+        <div><i>${ic('share')}</i>Slack</div><div><i>${ic('image')}</i>Save</div>
+      </div>
+      <div class="card" style="background:#fff;color:#14161a;border-color:#e2e1dc">
+        <div style="display:flex;gap:12px;align-items:center">
+          <span class="thumb" style="background:#fff;color:#9AA0A8"><i style="width:80%"></i><i style="width:55%"></i><i style="width:70%;background:#8FB8FF"></i></span>
+          <span style="flex:1"><b>A11y Snap</b><br><small style="color:#5b606a">Quick look: ${summary('light').f} of ${summary('light').total} items fail AA</small></span>
+        </div>
+        <button class="btn pri block" style="margin-top:12px;background:#1b4dff;color:#fff" data-go="audit" data-mode="light">Open in A11y Snap</button>
+        <p class="disc" style="color:#5b606a">Counts only. The full audit runs in the app.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- pair detail sheet ---------- */
+function pairSheet(){
+  const p = compute(S.shotMode).find(x=>x.id===S.sel); if(!p) return '';
+  const P = PAL[S.shotMode];
+  if (p.kind==='manual') return `
+   <div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="${p.label}" data-stop>
+    <div class="grab"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${p.label}</h3><button class="btn sm" data-close aria-label="Close">${ic('x')}</button></div>
+    <div class="card" style="margin:12px 0;background:var(--a-warn-bg);border-color:transparent"><b style="color:var(--a-warn)">Needs a manual sample</b><p style="margin:6px 0 0;font-size:.9rem">The background here is a gradient, so one number would be a guess. Freeze the image and tap the text, then the lightest and darkest background spots.</p></div>
+    <div class="grid2"><button class="btn" data-toast="Sampled light end: 2.9:1">Sample light end</button><button class="btn" data-toast="Sampled dark end: 2.1:1">Sample dark end</button></div>
+    <p class="disc">The text is white on orange-to-yellow. Both ends will be checked and the worse one reported.</p>
+   </div></div>`;
+  return `
+  <div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="${p.label} contrast" data-stop>
+    <div class="grab"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">${p.label}</h3><button class="btn sm" data-close aria-label="Close">${ic('x')}</button></div>
+    <div id="pTop">${pairTop(p)}</div>
+    ${p.kind==='text'?`<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-large ${pairState(p).large?'checked':''}> Treat as large text (18pt, or 14pt bold)</label>`:''}
+    <div class="sec">Nudge to pass</div>
+    <div class="seg" role="group" aria-label="What to adjust"><button data-adj="fg" aria-pressed="${S.adjust==='fg'}">Adjust foreground</button><button data-adj="bg" aria-pressed="${S.adjust==='bg'}">Adjust background</button></div>
+    <label class="sr" for="nudge">Nudge amount</label>
+    <input id="nudge" type="range" min="0" max="100" value="${Math.round((S.shift||0)*100)}" style="margin-top:8px">
+    <div style="display:flex;gap:8px;margin-top:4px"><button class="btn sm pri" data-autonudge style="flex:1">Smallest fix to pass</button><button class="btn sm" data-reset style="flex:1">Reset</button></div>
+    <div class="sec">Export</div>
+    <div class="seg" role="group" aria-label="Export format">${[['css','CSS'],['swiftui','SwiftUI'],['tailwind','Tailwind']].map(([k,l])=>`<button data-exp="${k}" aria-pressed="${S.exp===k}">${l}</button>`).join('')}</div>
+    <pre class="code" id="codeOut" tabindex="0">${pairCode(p)}</pre>
+    <button class="btn block" data-copy>${ic('copy')} Copy</button>
+    <p class="disc">A suggestion, not a guarantee. Check the result in context.</p>
+  </div></div>`;
+}
+/** Which extreme the adjusted color moves toward: away from the other color. */
+function endFor(p){ const a=S.adjust==='fg'?p.fgHex:p.bgHex, o=S.adjust==='fg'?p.bgHex:p.fgHex; return lum(a)>lum(o)?'#FFFFFF':'#000000'; }
+/** Current fg/bg after the nudge, plus the ratio and the target it is judged against. */
+function pairState(p){
+  const large = p.kind==='text' ? (S.large===null ? p.large : S.large) : false;
+  const target = p.kind==='ui' ? 3 : (large?3:4.5);
+  const shift = S.shift||0;
+  const end = endFor(p);
+  const fg = S.adjust==='fg' ? mix(p.fgHex,end,shift) : p.fgHex;
+  const bg = S.adjust==='bg' ? mix(p.bgHex,end,shift) : p.bgHex;
+  return {large,target,fg,bg,r:ratio(fg,bg)};
+}
+function pairTop(p){
+  const {large,target,fg,bg,r} = pairState(p);
+  const chk = (lab,ok) => `<div style="background:${ok?'var(--a-pass-bg)':'var(--a-fail-bg)'};color:${ok?'var(--a-pass)':'var(--a-fail)'}"><span>${lab}</span><span>${ok?'Pass ✓':'Fail ✕'}</span></div>`;
+  return `<div class="swatch" style="background:${bg};color:${fg};margin:12px 0">
+      <span style="font-size:${large||p.kind==='ui'?'2rem':'1.1rem'};font-weight:${large?800:600}">${p.kind==='ui'?'◐ Aa':'Aa The quick brown fox'}</span>
+      <span class="hex">${fg} on ${bg}</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:10px"><span class="ratio" aria-live="polite">${r.toFixed(2)}</span><span style="font-weight:700">: 1</span>
+      <span class="chip ${r>=target?'pass':'fail'}" style="margin-left:auto">${r>=target?'Meets '+target+':1':'Needs '+target+':1'}</span></div>
+    ${p.kind==='text'?`<div class="checks">${chk('AA normal',r>=4.5)}${chk('AA large',r>=3)}${chk('AAA normal',r>=7)}${chk('AAA large',r>=4.5)}</div>`
+     :`<div class="checks">${chk('1.4.11 UI part',r>=3)}<div style="background:var(--a-fill)"><span>Target</span><span>3 : 1</span></div></div>`}`;
+}
+function pairCode(p){
+  const {fg,bg} = pairState(p);
+  return {css:`--${p.id}-fg: ${fg};\n--${p.id}-bg: ${bg};`,swiftui:`Color(hex: "${fg.slice(1)}") // foreground\nColor(hex: "${bg.slice(1)}") // background`,tailwind:`text-[${fg}] bg-[${bg}]`}[S.exp];
+}
+function updatePair(){ const p=compute(S.shotMode).find(x=>x.id===S.sel); $('#pTop').innerHTML=pairTop(p); $('#codeOut').textContent=pairCode(p); }
+
+/* ============ render + events ============ */
+function renderNav(){
+  $('#scenes').innerHTML = SCENES.map(([id,l])=>`<button data-scene="${id}" aria-current="${S.scene===id}">${l}</button>`).join('');
+  const cur = SCENES.find(s=>s[0]===S.scene);
+  $('#noteH').textContent = cur[1]; $('#noteP').textContent = cur[2];
+  const tab = S.scene==='pair' ? 'audit' : (S.scene==='share' ? 'home' : S.scene);
+  $('#tabbar').innerHTML = TABS.map(([id,l,i])=>`<button data-tab="${id}" aria-current="${tab===id?'page':'false'}">${ic(i)}${l}</button>`).join('');
+}
+function render(keepScroll){
+  const scr = $('#screen'), y = scr.scrollTop;
+  const sc = S.scene;
+  const body = {home,audit,browser,report,share:shareScene,pair:audit}[sc]();
+  scr.innerHTML = body;
+  $('#overlay').innerHTML = (sc==='pair') ? pairSheet() : '';
+  $('#device').dataset.theme = S.theme;
+  renderNav();
+  const w = scr.querySelector('.shot')?.offsetWidth; if(w) scr.querySelectorAll('.shot').forEach(s=>s.style.setProperty('--shotw',w+'px'));
+  if (keepScroll) scr.scrollTop = y;
+}
+function go(scene,opts={}){
+  if (opts.mode) S.shotMode = opts.mode;
+  if (scene!=='pair') { S.sel=null; } else if (!S.sel) { S.sel='sub'; S.large=null; }
+  S.scene = scene; S.shift=null;
+  render(false); if (!opts.noScroll) $('#screen').scrollTop = 0;
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-close], input'); if (!t) return;
+  const d = t.dataset;
+  if (d.scene) return go(d.scene);
+  if (d.tab) { return go(d.tab); }
+  if (d.go) return go(d.go, {mode:d.mode});
+  if (d.themeSet) { S.theme = d.themeSet; return render(true); }
+  if (d.shot) { S.shotMode = d.shot; return render(true); }
+  if (d.pair) { S.sel = d.pair; S.scene='pair'; S.large=null; S.shift=null; render(true); const sh=$('.sheet'); if(sh) sh.focus?.(); return; }
+  if (d.close !== undefined && (e.target.closest('[data-stop]')===null || t.tagName==='BUTTON')) { S.scene='audit'; S.sel=null; return render(true); }
+  if (d.bmode) { S.browserMode = d.bmode; S.scanned=false; return render(true); }
+  if (d.scan !== undefined) { S.scanning=true; render(true); setTimeout(()=>{S.scanning=false;S.scanned=true;render(true)},900); return; }
+  if (d.sim) { S.sim = d.sim; return render(true); }
+  if (d.toast) return toast(d.toast);
+  if (d.adj) { S.adjust = d.adj; S.shift = 0; return render(true); }
+  if (d.exp) { S.exp = d.exp; return render(true); }
+  if (d.autonudge !== undefined) {
+    const p = compute(S.shotMode).find(x=>x.id===S.sel); const large = p.kind==='text' ? (S.large===null?p.large:S.large) : false;
+    const target = p.kind==='ui'?3:(large?3:4.5), base = S.adjust==='fg'?p.fgHex:p.bgHex, other = S.adjust==='fg'?p.bgHex:p.fgHex;
+    const end = endFor(p); let s=0; while(s<1 && ratio(S.adjust==='fg'?mix(base,end,s):p.fgHex, S.adjust==='fg'?p.bgHex:mix(base,end,s))<target) s+=.01;
+    S.shift = Math.min(1,s); return render(true);
+  }
+  if (d.reset !== undefined) { S.shift = 0; return render(true); }
+  if (d.copy !== undefined) { const txt=$('#codeOut').textContent; (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{}).finally(()=>toast('Copied')); return; }
+  if (t.matches('[data-large]')) { S.large = t.checked; return render(true); }
+});
+document.addEventListener('input', e => { if (e.target.id==='nudge') { S.shift = e.target.value/100; updatePair(); } });
+document.addEventListener('keydown', e => { if (e.key==='Escape' && S.scene==='pair') { S.scene='audit'; S.sel=null; render(true); } });
+window.addEventListener('resize', () => render(true));
+render(false);
+</script>
+</body>
+</html>
