@@ -20,25 +20,30 @@
   :root{ --page-bg:#0f1115; --page-ink:#eceef2; --page-muted:#a4a9b4; --page-rule:#262a33; --page-card:#171a21; --page-accent:#8aa4ff; }
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page-bg);color:var(--page-ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page-bg);color:var(--page-ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--page-accent)}
-button{font:inherit;color:inherit;cursor:pointer}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
 :focus-visible{outline:3px solid var(--page-accent);outline-offset:2px;border-radius:6px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--page-card);padding:8px 12px;border-radius:8px;z-index:99}
 .skip:focus{left:8px}
 
-/* ---------- page chrome ---------- */
 .banner{background:var(--page-ink);color:var(--page-bg);text-align:center;font-size:.85rem;padding:8px 16px}
-.wrap{max-width:1120px;margin-inline:auto;padding:24px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.wrap{max-width:1120px;margin-inline:auto;padding:24px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;overflow-x:clip}
 .wrap>*{min-width:0}
 .wrap{grid-template-areas:'intro' 'stage' 'feats'}
 .intro h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
 .intro .say{color:var(--page-muted);font-size:.95rem;margin:0 0 12px}
 .intro p.lead{font-size:1.1rem;margin:0 0 16px;max-width:46ch}
-.scenes{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -16px;padding-inline:16px;scrollbar-width:thin}
+.tools{display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.scenes{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;width:100%;min-width:0;max-width:100%}
 .scenes button{flex:none;border:1px solid var(--page-rule);background:var(--page-card);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}
 .scenes button[aria-current="true"]{background:var(--page-ink);color:var(--page-bg);border-color:var(--page-ink)}
+.appear{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.appear span{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--page-muted)}
+.appear button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--page-rule);background:var(--page-card);font-weight:600}
+.appear button[aria-pressed="true"]{background:var(--page-ink);color:var(--page-bg);border-color:var(--page-ink)}
 .note{background:var(--page-card);border:1px solid var(--page-rule);border-radius:14px;padding:14px 16px;margin-top:14px}
 .note h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--page-muted);margin:0 0 4px}
 .note p{margin:0}
@@ -49,56 +54,57 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fine{font-size:.85rem;color:var(--page-muted);margin-top:20px}
 .stage{display:flex;justify-content:center}
 
-/* ---------- phone ---------- */
-.device{width:100%;max-width:390px;background:var(--a-bg);color:var(--a-ink);border-radius:0;overflow:hidden;position:relative;display:flex;flex-direction:column;min-height:640px;border:1px solid var(--page-rule)}
+.device{width:100%;max-width:390px;height:min(740px,85svh);background:var(--a-bg);color:var(--a-ink);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;border:1px solid var(--page-rule)}
 .app{--a-bg:#f6f6f3;--a-surface:#fff;--a-ink:#14161a;--a-muted:#5b606a;--a-rule:#e2e1dc;--a-accent:#1b4dff;--a-on-accent:#fff;--a-pass:#0a7a3d;--a-fail:#c21f33;--a-warn:#8a5300;--a-pass-bg:#e3f4ea;--a-fail-bg:#fbe6e9;--a-warn-bg:#fbf0dc;--a-fill:#ecebe6}
 .app[data-theme="dark"]{--a-bg:#0d0f13;--a-surface:#171a20;--a-ink:#f1f2f4;--a-muted:#a3a8b3;--a-rule:#2a2e37;--a-accent:#8aa4ff;--a-on-accent:#0d0f13;--a-pass:#4cd08a;--a-fail:#ff7a89;--a-warn:#f0b44c;--a-pass-bg:#10281c;--a-fail-bg:#2f1519;--a-warn-bg:#2d2310;--a-fill:#20242c}
 @media (min-width:900px){
   .wrap{grid-template-columns:minmax(0,1fr) 420px;grid-template-areas:'intro stage' 'feats stage';grid-template-rows:auto 1fr;align-items:start;gap:56px;padding-top:40px}
   .intro{grid-area:intro}.stage{grid-area:stage;align-self:start;position:sticky;top:24px}.featsec{grid-area:feats}
-  .scenes{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
-  .device{height:812px;border-radius:44px;border:10px solid #14161a;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);max-width:390px}
+  .tools{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .scenes{flex-wrap:wrap;overflow:visible}
+  .device{height:812px;border-radius:44px;border:10px solid #14161a;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
 }
 .statusbar{display:none;justify-content:space-between;padding:14px 26px 6px;font-size:.8rem;font-weight:600}
 @media (min-width:900px){.statusbar{display:flex}}
-.screen{flex:1;overflow:auto;padding:8px 16px 24px;-webkit-overflow-scrolling:touch}
-@media (max-width:899px){.screen{overflow:visible}}
-.navtitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 12px}
-.navtitle h2{font-size:1.9rem;letter-spacing:-.02em;margin:0;line-height:1.1}
+.screen{flex:1;min-height:0;overflow:auto;padding:8px 16px 24px;-webkit-overflow-scrolling:touch}
+.navtitle{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px;margin:2px 0 12px}
+.navtitle h2{font-size:1.15rem;letter-spacing:-.02em;margin:0;line-height:1.15;font-weight:700}
+.navtitle.large h2{font-size:1.7rem}
+.navlead,.navtrail{display:flex;align-items:center;gap:4px}
+.iconbtn{width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;border-radius:22px;color:var(--a-accent);display:grid;place-items:center}
+.nav-actions{display:flex;gap:8px;flex-wrap:wrap}
 .sub{color:var(--a-muted);font-size:.9rem;margin:0 0 14px}
-.tabbar{display:flex;border-top:1px solid var(--a-rule);background:var(--a-surface);padding:4px 4px calc(6px + env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:5}
-.tabbar button{flex:1;background:none;border:0;display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:52px;font-size:.7rem;font-weight:600;color:var(--a-muted);border-radius:10px}
-.tabbar button[aria-current="page"]{color:var(--a-accent)}
-.tabbar svg{width:24px;height:24px}
+.tipcard{margin-bottom:12px;border-color:var(--a-accent)}
+.tip{display:flex;gap:8px;align-items:flex-start;color:var(--a-muted);font-size:.82rem;margin:12px 2px 0}
+.tip svg{width:16px;height:16px;margin-top:2px}
+.tip b{color:var(--a-ink)}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i path[stroke="none"]{fill:currentColor;stroke:none}
 .card{background:var(--a-surface);border:1px solid var(--a-rule);border-radius:16px;padding:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--a-rule);background:var(--a-surface);color:var(--a-ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--a-rule);background:var(--a-surface);color:var(--a-ink);font-weight:600}
 .btn.pri{background:var(--a-accent);color:var(--a-on-accent);border-color:transparent}
 .btn.block{display:flex;width:100%}
-.btn.sm{white-space:nowrap;min-height:40px;padding:0 12px;font-size:.9rem;border-radius:12px}
+.btn.sm{white-space:nowrap;min-height:44px;padding:0 12px;font-size:.9rem;border-radius:12px}
 .chip{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--a-fill);color:var(--a-ink)}
 .chip.pass{background:var(--a-pass-bg);color:var(--a-pass)}
 .chip.fail{background:var(--a-fail-bg);color:var(--a-fail)}
 .chip.warn{background:var(--a-warn-bg);color:var(--a-warn)}
 .chip.pro{background:var(--a-accent);color:var(--a-on-accent)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{display:grid;gap:8px;text-align:left;padding:14px;border-radius:16px;background:var(--a-surface);border:1px solid var(--a-rule);min-height:96px;align-content:start}
-.tile .ic{width:36px;height:36px;border-radius:10px;background:var(--a-fill);display:grid;place-items:center;color:var(--a-accent)}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px;border-radius:16px;background:var(--a-surface);border:1px solid var(--a-rule);min-height:112px;height:100%}
+.tile .ic{display:grid;place-items:center;color:var(--a-accent)}
+.tile .ic svg{width:32px;height:32px}
 .tile b{display:block;font-size:.95rem}.tile span.d{font-size:.78rem;color:var(--a-muted)}
-.tile[disabled]{opacity:.6;cursor:default}
 .sec{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--a-muted);margin:20px 4px 8px;font-weight:700}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--a-rule)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--a-rule);min-height:44px}
 .row:last-child{border-bottom:0}
 .row .grow{flex:1;min-width:0}
 .row b{display:block;font-size:.95rem}.row small{color:var(--a-muted)}
 .thumb{width:46px;height:62px;border-radius:8px;border:1px solid var(--a-rule);flex:none;display:grid;align-content:start;gap:3px;padding:5px;overflow:hidden}
 .thumb i{display:block;height:5px;border-radius:2px;background:currentColor;opacity:.8}
-.meter{height:8px;border-radius:99px;background:var(--a-fill);overflow:hidden}.meter>span{display:block;height:100%;background:var(--a-accent);border-radius:99px}
 .seg{display:flex;background:var(--a-fill);border-radius:12px;padding:3px;gap:2px}
-.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:36px;font-size:.82rem;font-weight:600;color:var(--a-muted);padding:0 8px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:44px;font-size:.82rem;font-weight:600;color:var(--a-muted);padding:0 8px}
 .seg button[aria-pressed="true"]{background:var(--a-surface);color:var(--a-ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
-
-/* screenshot canvas */
 .shotwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--a-rule);background:#000}
 .shot{position:relative;aspect-ratio:9/15;width:100%;background:var(--s-bg);font-size:calc(var(--shotw,340px) / 340 * 11.5px);color:var(--s-title);overflow:hidden}
 .shot>*{position:absolute;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
@@ -108,31 +114,45 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .shot .grad{background:linear-gradient(120deg,#ff9a5a,#ffd36b);color:#fff;font-weight:800;font-size:1.3em;padding-inline:12px;border-radius:10px}
 .shot .foot{background:var(--s-footbg);color:var(--s-footfg);padding-inline:6%}
 .marks{position:absolute;inset:0;pointer-events:none}
-.mark{position:absolute;border:2px solid;border-radius:6px;pointer-events:auto;background:transparent;padding:0}
-.mark>span{position:absolute;top:-10px;right:4px;font:700 10px/1 var(--font);padding:3px 5px;border-radius:99px;color:#fff;white-space:nowrap}
-.mark.fail{border-color:#e0314a}.mark.fail>span{background:#c21f33}
-.mark.pass{border-color:#18a35c}.mark.pass>span{background:#0a7a3d}
-.mark.manual{border-color:#d68a00;border-style:dashed}.mark.manual>span{background:#8a5300}
-.mark[aria-pressed="true"]{box-shadow:0 0 0 3px #1b4dff}
-.mark:focus-visible{outline:3px solid #1b4dff;outline-offset:2px}
-
-/* sheet */
-.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end}
-.sheet{background:var(--a-bg);border-radius:22px 22px 0 0;max-height:92%;overflow:auto;padding:8px 16px 28px;width:100%;animation:up .25s ease-out}
+.mark{position:absolute;border:1.5px solid;border-radius:6px;pointer-events:auto;background:transparent;padding:0;box-shadow:0 0 0 1px rgba(255,255,255,.92),0 0 0 3px rgba(0,0,0,.35)}
+.mark .badge{position:absolute;top:-11px;right:4px;font:700 11px/1 var(--font);padding:3px 5px;border-radius:99px;color:#fff;white-space:nowrap}
+.mark .glyph{position:absolute;top:-9px;right:-6px;width:16px;height:16px;border-radius:99px;background:#c21f33;color:#fff;font:700 11px/16px var(--font);text-align:center}
+.mark.fail{border-width:3px;border-color:#e0314a}
+.mark.pass{border-color:#128a48}
+.mark.manual{border-color:#d68a00;border-style:dashed;border-width:2px}
+.mark.fail .badge{background:#c21f33}
+.mark.pass .badge{background:#0a7a3d}
+.mark.manual .badge{background:#8a5300}
+.mark[aria-pressed="true"]{box-shadow:0 0 0 1px rgba(255,255,255,.92),0 0 0 3px #1b4dff}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:10;display:flex;align-items:flex-end}
+.sheet{background:color-mix(in srgb, var(--a-bg) 78%, transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px 22px 0 0;max-height:64%;overflow:auto;padding:8px 16px 28px;width:100%;animation:up .25s ease-out;border-top:1px solid color-mix(in srgb, var(--a-ink) 14%, transparent)}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--a-rule);margin:4px auto 10px}
 .swatch{border-radius:16px;padding:18px;display:grid;gap:4px;border:1px solid var(--a-rule)}
-.ratio{font-size:3rem;font-weight:800;letter-spacing:-.03em;line-height:1}
-.hex{font-family:var(--mono);font-size:.82rem}
+.ratio{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.hex{font-family:var(--mono);font-size:.82rem;color:var(--a-ink)}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.checks div{border-radius:12px;padding:8px 10px;font-size:.8rem;display:flex;justify-content:space-between;align-items:center;font-weight:600}
-input[type=range]{width:100%;accent-color:var(--a-accent);min-height:32px}
+.checks div{border-radius:12px;padding:8px 10px;font-size:.8rem;display:flex;justify-content:space-between;align-items:center;font-weight:600;gap:8px}
+input[type=range]{width:100%;accent-color:var(--a-accent);min-height:44px}
 pre.code{background:#0d0f13;color:#e8eaee;border-radius:12px;padding:12px;font:.78rem/1.5 var(--mono);overflow:auto;margin:8px 0;white-space:pre}
-.url{display:flex;align-items:center;gap:8px;background:var(--a-fill);border-radius:12px;padding:0 12px;min-height:44px;font-size:.9rem}
-.toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:var(--a-ink);color:var(--a-bg);padding:10px 16px;border-radius:99px;font-size:.85rem;font-weight:600;z-index:20;white-space:nowrap}
+.browsertop{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+.textbtn{border:0;background:transparent;color:var(--a-accent);font-weight:600;min-height:44px;padding:0 6px}
+.addr .lock{color:var(--a-muted);display:grid;place-items:center}
+.addr .lock svg{width:15px;height:15px}
+.glassbar:has(.iconbtn){flex-wrap:nowrap;justify-content:space-between;align-items:center}
+.glassbar .iconbtn:disabled{color:var(--a-muted);opacity:.4}
+.browserbar{display:flex;align-items:center;gap:0;min-height:44px}
+.browserbar > button{width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--a-accent);display:grid;place-items:center}
+.browserbar > button:disabled{color:var(--a-muted);opacity:.4}
+.addr{flex:1;min-width:0;display:flex;align-items:center;background:var(--a-fill);border-radius:12px;min-height:44px;padding:0 2px 0 10px}
+.addr input{flex:1;min-width:0;border:0;background:transparent;padding:8px 4px;font-size:.95rem;color:var(--a-ink);text-align:left;text-overflow:ellipsis}
+.addr input:focus{outline:none;text-align:left}
+.addr button{width:44px;height:44px;border:0;background:transparent;color:var(--a-ink);display:grid;place-items:center;padding:0}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--a-ink);color:var(--a-bg);padding:10px 16px;border-radius:99px;font-size:.85rem;font-weight:600;z-index:20;max-width:calc(100% - 32px);text-align:center}
 .dim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
-.share{position:absolute;inset:auto 0 0 0;background:var(--a-bg);border-radius:20px 20px 0 0;padding:14px 16px 22px;animation:up .25s ease-out}
+.share-stage{position:relative;margin:-8px -16px -24px;min-height:100%}
+.share{position:absolute;inset:auto 0 0 0;background:var(--a-bg);color:var(--a-ink);border-radius:20px 20px 0 0;padding:14px 16px 22px;animation:up .25s ease-out}
 .appicons{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 12px}
 .appicons div{flex:none;width:62px;text-align:center;font-size:.68rem;color:var(--a-muted)}
 .appicons i{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--a-fill);margin-bottom:4px;color:var(--a-ink)}
@@ -143,8 +163,55 @@ th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em
 td{padding:8px 4px;border-bottom:1px solid var(--a-rule);vertical-align:top}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--a-rule);vertical-align:-2px;margin-right:4px}
 .disc{font-size:.75rem;color:var(--a-muted);margin-top:14px}
-.empty{text-align:center;padding:36px 12px;color:var(--a-muted)}
+.empty{text-align:center;padding:28px 12px;color:var(--a-muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#overlay{position:absolute;inset:0;z-index:10;pointer-events:none}
+#overlay:not(:empty){pointer-events:auto}
+#overlay.pass{pointer-events:none}
+#overlay.pass .pickbar, #overlay.pass .pickbar button{pointer-events:auto}
+.screen.withbar{padding-bottom:92px}
+.screen:has(.cam){padding:0;overflow:hidden;display:flex;flex-direction:column}
+.cam{margin:0;flex:1;min-height:0;display:flex;flex-direction:column;background:#000;color:#fff}
+.viewfinder{position:relative;flex:1;min-height:0;background:linear-gradient(160deg,#ffb067,#fff1c9 48%,#e07a3d)}
+.glassbar{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px;border-radius:22px;background:color-mix(in srgb, var(--a-surface) 72%, transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid color-mix(in srgb, var(--a-ink) 12%, transparent)}
+.fixrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.group{background:var(--a-surface);border:1px solid var(--a-rule);border-radius:16px;padding:4px 14px;margin-bottom:8px}
+.pickbar{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb, var(--a-surface) 88%, transparent);color:var(--a-ink);border:1px solid var(--a-rule)}
+.sign{position:absolute;left:14%;top:24%;color:#fff;font-weight:800;font-size:1.7rem;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.focus{position:absolute;left:28%;top:30%;width:44%;height:24%;border:1.5px solid rgba(255,255,255,.92);border-radius:2px}
+.est-pill{position:absolute;left:12px;right:12px;top:12px;bottom:auto;margin:0;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:8px 12px;font-size:.78rem;text-align:center}
+.cam-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 18px 26px;background:#000}
+.cam-bar .cancel{justify-self:start;background:none;border:0;color:#fff;min-height:44px;font-weight:600}
+.shutter{width:72px;height:72px;border-radius:50%;border:3px solid #fff;background:transparent;padding:0;display:grid;place-items:center}
+.shutter span{width:58px;height:58px;border-radius:50%;background:#fff;display:block}
+.cam-thumb{justify-self:end;width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:linear-gradient(160deg,#ffb067,#e07a3d)}
+.zoom-row{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.zoom-row button{min-width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-weight:600;font-size:.85rem;padding:0}
+.zoom-row button[aria-pressed="true"]{background:rgba(255,255,255,.22);color:#ffd60a}
+.cam-tool{width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;padding:0}
+.cam-tool[aria-pressed="true"]{background:rgba(0,0,0,.8)}
+.zoom-panel{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;background:rgba(0,0,0,.7);border-radius:12px}
+.zoom-read{font-size:.75rem;font-weight:600;color:#fff;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:8px}
+.zoom-panel button{width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:1.4rem;line-height:1}
+.zoom-panel input[type=range]{writing-mode:vertical-lr;direction:rtl;appearance:slider-vertical;width:32px;height:120px;accent-color:#fff;min-height:0;margin:0}
+.pickbar{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb, var(--a-surface) 88%, transparent);color:var(--a-ink);border:1px solid var(--a-rule)}
+.loupe{position:absolute;width:84px;height:84px;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.35);display:grid;place-items:end center;overflow:hidden;z-index:12}
+.loupe b{font:700 11px/1.2 var(--mono);background:rgba(0,0,0,.72);color:#fff;padding:3px 6px;border-radius:8px;margin-bottom:8px}
+.cross{position:absolute;width:20px;height:20px;z-index:12;pointer-events:none}
+.cross::before,.cross::after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.cross::before{left:9px;top:0;width:2px;height:20px}
+.cross::after{left:0;top:9px;width:20px;height:2px}
+@media (hover:hover){
+  .btn:hover,.tile:hover,.row:hover,.seg button:hover{transform:translateY(-1px);border-color:color-mix(in srgb, var(--a-ink) 35%, var(--a-rule))}
+  .scenes button:hover{transform:translateY(-1px);border-color:var(--page-ink)}
+}
+.btn:active,.tile:active,.row:active,.seg button:active,.scenes button:active{transform:scale(.97)}
+.btn:active,.tile:active,.row:active{background:var(--a-fill)}
+.scenes button:active{background:var(--page-rule)}
+.btn:focus-visible,.tile:focus-visible,.row:focus-visible{border-radius:16px}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.tile:active,.row:active,.seg button:active,.scenes button:active,.btn:hover,.tile:hover,.row:hover,.seg button:hover,.scenes button:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -156,30 +223,36 @@ td{padding:8px 4px;border-bottom:1px solid var(--a-rule);vertical-align:top}
     <h1 id="h">A11y Snap</h1>
     <p class="say">Pronounced “alley snap.” (a11y: a, 11 letters, y.)</p>
     <p class="lead">Contrast spot-checks for text and UI, from screenshots, photos, and live pages. On device. Screenshot in, pass or fail out, with a fix you can copy.</p>
-
-    <nav aria-label="Mockup scenes"><div class="scenes" id="scenes"></div></nav>
+    <div class="tools">
+      <nav aria-label="Mockup scenes"><div class="scenes" id="scenes"></div></nav>
+      <div class="appear" role="group" aria-label="App appearance">
+        <span>App appearance</span>
+        <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
     <div class="note" aria-live="polite"><h2 id="noteH"></h2><p id="noteP"></p></div>
-
   </section>
 
   <div class="stage">
     <div class="device app" id="device" data-theme="light" role="region" aria-label="A11y Snap prototype">
-      <div class="statusbar" aria-hidden="true"><span>9:41</span><span>●●● 5G ▮</span></div>
+      <div class="statusbar" aria-hidden="true"><span>9:41</span><span>5G</span></div>
       <main class="screen" id="screen" tabindex="-1"></main>
-      <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
       <div id="overlay"></div>
+      <div id="glass"></div>
       <div id="toast" role="status" aria-live="polite"></div>
     </div>
   </div>
   <section class="featsec" aria-label="Everything in this concept">
     <ul class="feats">
-      <li><span>Share extension <small>from Safari, Photos, Figma, Slack</small></span></li>
+      <li><span>Share extension <small>saves the image. The audit runs in the app</small></span></li>
       <li><span>Auto text detection <small>Vision finds text; you correct it</small></span></li>
       <li><span>Manual pair sampling <small>the trusted fallback on gradients</small></span></li>
-      <li><span>WCAG 1.4.3 text and 1.4.11 UI contrast <small>AA, AAA, large text</small></span></li>
+      <li><span>Camera <small>signs, posters, and menus. A photo is an estimate</small></span></li>
+      <li><span>WCAG 1.4.3 text and 1.4.11 UI contrast <small>AA and AAA, large text</small></span></li>
       <li><span>In-app browser viewport scan <small>reads computed styles on device</small></span></li>
       <li><span>Light and dark page audits <small>via the page’s own prefers-color-scheme</small></span></li>
-      <li><span>Nudge to pass <small>live slider, copy CSS, SwiftUI, Tailwind</small></span></li>
+      <li><span>Nudge to pass <small>both directions, then copy CSS, SwiftUI, Tailwind</small></span></li>
       <li><span>Color-blind preview and PDF report <small>Pro</small></span></li>
     </ul>
     <p class="fine">Automated sampling only. Manual review is required for compliance. Not a WCAG audit or legal advice.</p>
@@ -196,347 +269,868 @@ td{padding:8px 4px;border-bottom:1px solid var(--a-rule);vertical-align:top}
 
 <script>
 "use strict";
-/* ============ WCAG math (real) ============ */
 const hex2rgb = h => { h = h.replace('#',''); const n = parseInt(h,16); return [(n>>16)&255,(n>>8)&255,n&255]; };
 const rgb2hex = c => '#' + c.map(v => Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('').toUpperCase();
 const lin = v => { v/=255; return v <= .04045 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); };
 const lum = h => { const [r,g,b] = hex2rgb(h); return .2126*lin(r)+.7152*lin(g)+.0722*lin(b); };
 const ratio = (a,b) => { const x=lum(a), y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
 const mix = (h,t,p) => { const a=hex2rgb(h), b=hex2rgb(t); return rgb2hex(a.map((v,i)=>v+(b[i]-v)*p)); };
-/** Smallest shift of fg toward black or white that reaches `target` against bg. */
-function nudgeToPass(fg,bg,target){
-  let best=null;
+/** Smallest shift of `base` toward black or white that reaches `target` against `other`. */
+function smallestFix(base, other, target){
+  let best = null;
   for (const end of ['#000000','#FFFFFF']){
-    for (let p=0;p<=1.0001;p+=.01){ const c=mix(fg,end,p); if (ratio(c,bg)>=target){ if(!best||p<best.p) best={p,c}; break; } }
+    for (let p=0;p<=1.0001;p+=.01){
+      const c = mix(base, end, p);
+      if (ratio(c, other) + 1e-9 >= target){
+        if (!best || p < best.p) best = {p, c, end};
+        break;
+      }
+    }
   }
-  return best ? best.c : fg;
+  return best;
 }
-const level = (r,large) => large ? (r>=4.5?'AAA':r>=3?'AA':'Fail') : (r>=7?'AAA':r>=4.5?'AA':'Fail');
 
-/* ============ made-up screenshot data ============ */
 const PAL = {
   light:{bg:'#FFFFFF',title:'#0F172A',sub:'#9AA0A8',ctabg:'#8FB8FF',ctafg:'#FFFFFF',link:'#6B8CFF',footbg:'#F1F2F4',footfg:'#7A7F87',price:'#1A7F4B',icon:'#C4C7CC',input:'#D0D3D8'},
   dark:{bg:'#101216',title:'#F5F6F8',sub:'#5F6672',ctabg:'#2F5BFF',ctafg:'#0A0A0A',link:'#3A4FB8',footbg:'#1A1D23',footfg:'#6C727D',price:'#3DDC84',icon:'#3A3F48',input:'#2B2F37'}
 };
+const SAMPLE = {
+  title:'Slow mornings, shipped faster',
+  sub:'Calm tools for small teams who ship on Fridays.',
+  cta:'Get started',
+  link:'Learn more',
+  icon:'Search',
+  input:'Field border',
+  price:'$12 / seat',
+  foot:'© 2026 Harbor Labs'
+};
 const PAIRS = [
-  {id:'title',label:'Headline',kind:'text',fg:'title',bg:'bg',large:true,box:[6,10,88,13]},
-  {id:'sub',label:'Hero subtitle',kind:'text',fg:'sub',bg:'bg',large:false,box:[6,24,88,8]},
-  {id:'cta',label:'“Get started” button text',kind:'text',fg:'ctafg',bg:'ctabg',large:false,box:[6,35,48,8]},
-  {id:'link',label:'“Learn more” link',kind:'text',fg:'link',bg:'bg',large:false,box:[60,36,34,6]},
+  {id:'title',label:'Headline',kind:'text',fg:'title',bg:'bg',large:true,fontPx:28,fontWeight:700,box:[6,10,88,13]},
+  {id:'sub',label:'Hero subtitle',kind:'text',fg:'sub',bg:'bg',large:false,fontPx:16,fontWeight:400,box:[6,24,88,8]},
+  {id:'cta',label:'“Get started” button text',kind:'text',fg:'ctafg',bg:'ctabg',large:false,fontPx:17,fontWeight:700,box:[6,35,48,8]},
+  {id:'link',label:'“Learn more” link',kind:'text',fg:'link',bg:'bg',large:false,fontPx:15,fontWeight:600,box:[60,36,34,6]},
   {id:'icon',label:'Search icon',kind:'ui',fg:'icon',bg:'bg',large:false,box:[83,2.5,10,5]},
   {id:'input',label:'Email field border',kind:'ui',fg:'input',bg:'bg',large:false,box:[6,46,88,8]},
   {id:'grad',label:'Gradient banner text',kind:'manual',box:[6,57,88,14]},
-  {id:'price',label:'Price',kind:'text',fg:'price',bg:'bg',large:false,box:[6,74,40,5]},
-  {id:'foot',label:'Footer note',kind:'text',fg:'footfg',bg:'footbg',large:false,box:[0,89,100,11]}
+  {id:'price',label:'Price',kind:'text',fg:'price',bg:'bg',large:false,fontPx:20,fontWeight:700,box:[6,74,40,5]},
+  {id:'foot',label:'Footer note',kind:'text',fg:'footfg',bg:'footbg',large:false,fontPx:12,fontWeight:400,box:[0,89,100,11]}
 ];
-const need = p => p.kind==='ui' ? 3 : (p.large?3:4.5);
+const needOf = (p, large) => p.kind==='ui' ? 3 : (large ? 3 : 4.5);
+/** CSS px: 18pt is 24px, and 14pt bold is about 18.66px at weight 700 or more. */
+function isLargeText(p){
+  if (p.kind!=='text') return false;
+  if (S.fontKnown) return p.fontPx >= 24 || (p.fontPx >= 18.66 && (p.fontWeight||400) >= 700);
+  return S.large===null || S.sel!==p.id ? p.large : S.large;
+}
 function compute(mode){
   const P = PAL[mode];
   return PAIRS.map(p => {
-    if (p.kind==='manual') return {...p,status:'manual',r:null};
-    const r = ratio(P[p.fg],P[p.bg]);
-    return {...p,r,fgHex:P[p.fg],bgHex:P[p.bg],status:r>=need(p)?'pass':'fail'};
+    if (p.kind==='manual') return {...p, status:'manual', r:null};
+    const large = isLargeText(p);
+    const r = ratio(P[p.fg], P[p.bg]);
+    const target = needOf(p, large);
+    return {...p, r, large, fgHex:P[p.fg], bgHex:P[p.bg], target, status:r+1e-9>=target?'pass':'fail'};
   });
 }
+const MACHADO = {
+  protanopia:[[0.152286,1.052583,-0.204868],[0.114503,0.786281,0.099216],[-0.003882,-0.048116,1.051998]],
+  deuteranopia:[[0.367322,0.860646,-0.227968],[0.280085,0.672501,0.047413],[-0.011820,0.042940,0.968881]],
+  tritanopia:[[1.255528,-0.076749,-0.178779],[-0.078411,0.930809,0.147602],[0.004733,0.691367,0.303900]]
+};
+function simHex(hex, kind){
+  if (kind==='none') return hex;
+  const [r,g,b] = hex2rgb(hex).map(lin);
+  const M = MACHADO[kind];
+  const inv = c => c<=0.0031308 ? 12.92*c : 1.055*Math.pow(Math.max(c,0), 1/2.4)-0.055;
+  const out = [0,1,2].map(i => Math.round(Math.max(0, Math.min(255, inv(r*M[i][0]+g*M[i][1]+b*M[i][2])*255))));
+  return rgb2hex(out);
+}
+function flipsFor(kind){
+  if (kind==='none') return [];
+  const out = [];
+  for (const mode of ['light','dark']){
+    for (const p of compute(mode)){
+      if (p.status==='manual') continue;
+      const r2 = ratio(simHex(p.fgHex, kind), simHex(p.bgHex, kind));
+      const ok2 = r2+1e-9 >= p.target;
+      const ok = p.status==='pass';
+      if (ok !== ok2) out.push({mode, label:p.label, from:ok, r:p.r, r2});
+    }
+  }
+  return out;
+}
 
-/* ============ state ============ */
-const S = {scene:'home',theme:'light',shotMode:'light',sel:null,sim:'none',browserMode:'system',scanned:false,scanning:false,exp:'css',large:null,adjust:'fg',shift:null};
+const S = {
+  scene:'home', theme:'light', shotMode:'light', sel:null, sim:'none',
+  browserMode:'system', scanned:false, scanning:false, url:'staging.harborlabs.dev',
+  hist:['staging.harborlabs.dev','harborlabs.dev/pricing'], histAt:0, stack:['home'],
+  exp:'css', large:null, adjust:'fg', shift:0, end:null, preview:false,
+  source:'screenshot', fontKnown:false, auditScene:'audit',
+  shareOpen:true, reportSource:'screenshot', auditsLeft:7, highlight:'aa',
+  haptics:true, pick:null, customPair:null, zoomOpen:false, zoom:1, tipDone:false
+};
 const $ = s => document.querySelector(s);
 const ICON = {
-  home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
   image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   doc:'<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
   camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   clip:'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2"/>',
   share:'<path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/>',
-  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
   scan:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
+  lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/>',
   fwd:'<path d="M9 5l7 7-7 7"/>',
-  reload:'<path d="M20 12a8 8 0 10-2.3 5.6M20 5v5h-5"/>'
+  reload:'<path d="M20 12a8 8 0 10-2.3 5.6M20 5v5h-5"/>',
+  gear:'<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/>',
+  mag:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>'
 };
-const ic = (n,cls='i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
-
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 const SCENES = [
-  ['home','Home','Recents, import options, and the monthly free-audit meter. The Share extension is the headline way in: nobody types a URL for their own work in progress.'],
-  ['share','Share extension','Screenshot anything, then Share to A11y Snap. The extension downsamples the image and hands it to the app; analysis runs in the app, not in the memory-limited extension.'],
-  ['audit','Image audit','Vision finds text regions and samples colors. Tap a marker for the pair. Gradient text is flagged for a manual check instead of guessing. Toggle the screenshot’s own light and dark versions.'],
-  ['pair','Pair detail','Live ratio, AA and AAA for normal and large text, 1.4.11 for UI parts, a nudge slider that finds the smallest change to pass, and one-tap token exports.'],
-  ['browser','Browser scan','A WKWebView reads computed styles for visible elements only. Light, Dark, or System sets the page’s appearance. Known blind spots are listed, not hidden.'],
-  ['report','Report (Pro)','Light and dark results side by side, color-blind preview, and a one-page PDF to attach to a release checklist.']
+  ['home','Home','Recents and the four ways in. At 7 of 10 the count is a caption. The gear opens Settings. See all is the archive.'],
+  ['empty','Empty home','No recents yet. One line: screenshot, then Share → A11y Snap. The gear is still there.'],
+  ['low','Low quota','3 of 10 free audits left. Go Pro shows at 3 or fewer.'],
+  ['welcome','First run','What the app does, and that nothing leaves the phone. Camera access is asked only when Camera is tapped.'],
+  ['settings','Settings','Pushed from the gear, which stays on every in-app screen except Settings itself. Back returns to the screen you left.'],
+  ['paywall','Pro','PDF, saved light and dark, batch, color-blind preview, and history past the last 3.'],
+  ['archive','All audits','Free keeps the last 3. Older audits are the Pro nudge.'],
+  ['share','Share extension','The extension downsamples, saves to the App Group, and does not analyze. Done does not open the app. The audit runs the next time A11y Snap is in the foreground.'],
+  ['camera','Camera','Always dark. A full-bleed viewfinder, a round shutter, Cancel, and a thumbnail. The estimate note sits on the picture.'],
+  ['noperm','Camera off','Permission denied. Open Settings, or import a photo instead.'],
+  ['audit','Image audit','Outlines are not color alone. Add a pair, Report, and Share sit in a translucent bottom bar, a stand-in for iOS 26 glass.'],
+  ['nothing','Nothing found','Text detection found nothing. Add a pair starts the two-tap sample.'],
+  ['gradient','Gradient photo','Tap the light end, then the dark end. The worse ratio is the result. A photo is an estimate.'],
+  ['quota','Quota empty','0 of 10. This check stays. Import, the shutter, and a new scan stop here.'],
+  ['pair','Pair detail','Use sits under the sample and applies the smallest fix in place. Reset is beside it. The slider is the fine-tune.'],
+  ['browser','Browser scan','Back and Settings are in the nav bar. The address bar matches Safari: back and forward beside a centered field, reload inside it. offline.test fails.'],
+  ['berror','Browser error','Retry tries the load again. Cancel, and Back in the nav bar, return to the browser.'],
+  ['report','Report','Back returns to the audit. Fix all copies every suggested replacement. Color-blind flips are a simulation, not a WCAG result.'],
+  ['noreport','No report','Report opened before any audit: audit a screenshot to build a report.']
 ];
-const TABS = [['home','Home','home'],['audit','Audit','image'],['browser','Browser','globe'],['report','Report','doc']];
 
-/* ============ shared fragments ============ */
-function shotHTML(mode,{marks=true,filter=''}={}){
+function toast(msg){ const t=$('#toast'); t.innerHTML=`<div class="toast">${msg}</div>`; clearTimeout(toast.h); toast.h=setTimeout(()=>t.innerHTML='',2200); }
+function pos(b){ return `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%`; }
+function shotHTML(mode,{marks=true}={}){
   const P = PAL[mode], res = compute(mode);
   const st = Object.entries(P).map(([k,v])=>`--s-${k}:${v}`).join(';');
-  const pos = b => `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%`;
   const el = `
-   <div style="${pos([6,2.5,30,5])};font-weight:800;color:var(--s-title)">Harbor</div>
-   <div style="${pos([83,2.5,10,5])};justify-content:center;color:var(--s-icon)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></div>
-   <div class="t" style="${pos(PAIRS[0].box)}">Slow mornings, shipped faster</div>
-   <div style="${pos(PAIRS[1].box)};color:var(--s-sub);white-space:normal;align-items:flex-start">Calm tools for small teams who ship on Fridays.</div>
-   <div class="cta" style="${pos(PAIRS[2].box)}">Get started</div>
-   <div style="${pos(PAIRS[3].box)};color:var(--s-link);font-weight:600;text-decoration:underline">Learn more</div>
-   <div class="field" style="${pos(PAIRS[5].box)}">you@example.com</div>
-   <div class="grad" style="${pos(PAIRS[6].box)}">Free for your first 5 seats</div>
-   <div style="${pos(PAIRS[7].box)};color:var(--s-price);font-weight:700;font-size:1.3em">$12 / seat</div>
-   <div class="foot" style="${pos(PAIRS[8].box)}">© 2026 Harbor Labs. All rights reserved.</div>`;
-  const mk = marks ? `<div class="marks">${res.map(p=>`<button class="mark ${p.status}" style="${pos(p.box)}" data-pair="${p.id}" aria-pressed="${S.sel===p.id}" aria-label="${p.label}: ${p.status==='manual'?'needs manual check':p.r.toFixed(2)+' to 1, '+p.status}"><span>${p.status==='manual'?'Manual':p.r.toFixed(1)+':1'}</span></button>`).join('')}</div>` : '';
-  return `<div class="shotwrap"><div class="shot" style="${st};${filter}" role="img" aria-label="Sample screenshot of a landing page, ${mode} appearance">${el}</div>${mk}</div>`;
+   <div data-hex="${P.title}" style="${pos([6,2.5,30,5])};font-weight:800;color:var(--s-title)">Harbor</div>
+   <div data-hex="${P.icon}" style="${pos([83,2.5,10,5])};justify-content:center;color:var(--s-icon)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></div>
+   <div data-hex="${P.title}" class="t" style="${pos(PAIRS[0].box)}">Slow mornings, shipped faster</div>
+   <div data-hex="${P.sub}" style="${pos(PAIRS[1].box)};color:var(--s-sub);white-space:normal;align-items:flex-start">Calm tools for small teams who ship on Fridays.</div>
+   <div data-hex="${P.ctafg}" class="cta" style="${pos(PAIRS[2].box)}">Get started</div>
+   <div data-hex="${P.link}" style="${pos(PAIRS[3].box)};color:var(--s-link);font-weight:600;text-decoration:underline">Learn more</div>
+   <div data-hex="${P.input}" class="field" style="${pos(PAIRS[5].box)}">you@example.com</div>
+   <div data-hex="#FFFFFF" class="grad" style="${pos(PAIRS[6].box)}">Free for your first 5 seats</div>
+   <div data-hex="${P.price}" style="${pos(PAIRS[7].box)};color:var(--s-price);font-weight:700;font-size:1.3em">$12 / seat</div>
+   <div data-hex="${P.footfg}" class="foot" style="${pos(PAIRS[8].box)}">© 2026 Harbor Labs. All rights reserved.</div>`;
+  const mk = marks && !S.pick ? `<div class="marks">${res.map(p=>{
+    const on = S.sel===p.id && S.scene==='pair';
+    const badge = on ? `<span class="badge">${p.status==='manual'?'Manual':p.r.toFixed(1)+':1'}</span>` : (p.status==='fail'?'<span class="glyph" aria-hidden="true">✕</span>':'');
+    const spoken = p.status==='manual' ? 'needs a manual check' : `${p.r.toFixed(2)} to 1, ${p.status}`;
+    return `<button class="mark ${p.status}" style="${pos(p.box)}" data-pair="${p.id}" aria-pressed="${on}" aria-label="${p.label}: ${spoken}">${badge}</button>`;
+  }).join('')}</div>` : '';
+  return `<div class="shotwrap"><div class="shot" style="${st}" role="img" aria-label="Sample screenshot of a landing page, ${mode} appearance">${el}</div>${mk}</div>`;
 }
 function summary(mode){
-  const r = compute(mode); const f = r.filter(p=>p.status==='fail').length, m = r.filter(p=>p.status==='manual').length, ok = r.filter(p=>p.status==='pass').length;
-  return {f,m,ok,total:r.length};
+  const r = compute(mode);
+  return {f:r.filter(p=>p.status==='fail').length, m:r.filter(p=>p.status==='manual').length, ok:r.filter(p=>p.status==='pass').length, total:r.length};
 }
-function toast(msg){ const t=$('#toast'); t.innerHTML=`<div class="toast">${msg}</div>`; clearTimeout(toast.h); toast.h=setTimeout(()=>t.innerHTML='',1800); }
-function themeSeg(){ return `<div class="seg" role="group" aria-label="App appearance" style="width:150px"><button data-theme-set="light" aria-pressed="${S.theme==='light'}">Light</button><button data-theme-set="dark" aria-pressed="${S.theme==='dark'}">Dark</button></div>`; }
+function rowHint(p){
+  if (p.kind==='ui') return 'UI part · needs 3:1';
+  if (p.kind==='manual') return 'Sample it by hand';
+  if (S.fontKnown) return `${p.large?'Large text':'Text'} · ${p.fontPx}px · needs ${p.large?3:4.5}:1`;
+  if (p.large) return 'Large text · needs 3:1';
+  if (p.status==='fail' && p.r>=3) return 'Passes only if large (18pt+, or 14pt bold)';
+  return 'Text · needs 4.5:1';
+}
+function estimateLine(){
+  return S.source==='photo' ? `<p class="disc">Estimate. These ratios are what the camera recorded, not the ink or a screen’s real colors.</p>` : '';
+}
+function navBar(title, opts={}){
+  const lead = opts.back===false ? '' : `<button type="button" class="iconbtn" data-back aria-label="Back">${ic('back')}</button>`;
+  const gear = !opts.gear ? '' : `<button type="button" class="iconbtn" data-go="settings" aria-label="Settings">${ic('gear')}</button>`;
+  return `<div class="navtitle${opts.large?' large':''}"><div class="navlead">${lead}</div><h2>${title}</h2><div class="navtrail">${opts.extra||''}${gear}</div></div>`;
+}
+function auditToolbar(title){
+  return navBar(title);
+}
+function browserBar(){
+  const atStart = S.histAt<=0, atEnd = S.histAt>=S.hist.length-1;
+  const scan = S.scanning ? '' : `<button class="btn sm pri" data-scan>${ic('scan')} ${S.scanned?'Scan again':'Scan page'}</button>`;
+  return `<div class="glassbar" aria-label="Page controls"><button type="button" class="iconbtn" data-hist="-1" aria-label="Previous page"${atStart?' disabled':''}>${ic('back')}</button><button type="button" class="iconbtn" data-hist="1" aria-label="Next page"${atEnd?' disabled':''}>${ic('fwd')}</button>${scan}</div>`;
+}
+function glassBar(){
+  if (S.scene==='browser') return browserBar();
+  if (S.pick || !['audit','nothing','gradient','quota'].includes(S.scene)) return '';
+  const shareMsg = S.source==='photo' ? 'PNG shared. Estimate: ratios are what the camera recorded.' : 'PNG with overlays ready to share';
+  const report = (S.scene==='audit' || S.scene==='quota') ? '<button class="btn sm" data-report>Report</button>' : '';
+  return `<div class="glassbar" aria-label="Audit actions"><button class="btn sm" data-add>${ic('scan')} Add a pair</button>${report}<button class="btn sm" data-toast="${shareMsg}">${ic('share')} Share</button><span class="sr">Translucent bar approximates iOS 26 glass.</span></div>`;
+}
+function pairList(list){
+  return `<div class="card" style="padding:4px 14px">${list.map(p=>`<button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-pair="${p.id}">
+     <span class="grow"><b>${p.label}</b><small>${rowHint(p)}</small></span>
+     ${p.status==='manual'?'<span class="chip warn">Manual</span>':`<span class="chip ${p.status}">${p.r.toFixed(2)}:1 ${p.status==='pass'?'Pass':'Fail'}${S.highlight==='aaa' && p.kind==='text' && p.status==='pass' && p.r+1e-9 < (p.large?4.5:7) ? ' · AA only' : ''}</span>`}
+  </button>`).join('')}</div>`;
+}
 
-/* ============ screens ============ */
-function home(){
-  return `
-  <div class="navtitle"><h2>A11y Snap</h2>${themeSeg()}</div>
-  <p class="sub">Is the text on this screen readable?</p>
-  <button class="card" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center;margin-bottom:10px" data-go="share">
-    <span class="tile" style="min-height:0;padding:0;width:40px;height:40px;place-items:center;border:0"><span class="ic">${ic('share')}</span></span>
-    <span><b style="display:block">Tip: Share any screenshot here</b><small style="color:var(--a-muted)">Safari, Photos, Figma, Slack, Mail → Share → A11y Snap</small></span>
-  </button>
-  <div class="grid2">
-    <button class="tile" data-go="audit"><span class="ic">${ic('image')}</span><span><b>Import</b><span class="d">Photos or Files</span></span></button>
-    <button class="tile" data-go="audit"><span class="ic">${ic('clip')}</span><span><b>Paste</b><span class="d">Image from clipboard</span></span></button>
+function homeHead(){
+  return navBar('A11y Snap', {back:false, large:true, gear:true});
+}
+function meter(){
+  const n = S.auditsLeft;
+  const pro = n <= 3 ? `<button class="btn pri" data-go="paywall" style="margin-top:8px">Go Pro</button>` : '';
+  return `<p class="disc" style="margin-top:8px">${n} of 10 free audits left.</p>${pro}`;
+}
+function home(empty){
+  const tiles = `<div class="grid2">
+    <button class="tile" data-go="audit" data-source="screenshot"><span class="ic">${ic('image')}</span><span><b>Import</b><span class="d">Photos or Files</span></span></button>
+    <button class="tile" data-go="audit" data-source="screenshot"><span class="ic">${ic('clip')}</span><span><b>Paste</b><span class="d">Image from clipboard</span></span></button>
     <button class="tile" data-go="browser"><span class="ic">${ic('globe')}</span><span><b>Browser</b><span class="d">Scan a live page</span></span></button>
-    <button class="tile" disabled><span class="ic">${ic('camera')}</span><span><b>Camera</b><span class="d">Signs and posters · v1.1</span></span></button>
-  </div>
-  <div class="card" style="margin-top:12px">
-    <div style="display:flex;justify-content:space-between;font-size:.9rem"><b>Free audits this month</b><span>7 of 10 left</span></div>
-    <div class="meter" style="margin:8px 0" role="img" aria-label="7 of 10 free audits left"><span style="width:70%"></span></div>
-    <div style="display:flex;gap:10px;align-items:center;justify-content:space-between"><small style="color:var(--a-muted)">Pro: unlimited, PDF reports, light + dark, color-blind preview</small><button class="btn sm pri" data-toast="Paywall opens here">Go Pro</button></div>
-  </div>
-  <div class="sec">Recent audits</div>
+    <button class="tile" data-go="camera"><span class="ic">${ic('camera')}</span><span><b>Camera</b><span class="d">Signs and posters</span></span></button>
+  </div>`;
+  const tip = `<p class="tip">${ic('share')}<span>Tip: screenshot anything, then tap <b>Share → A11y Snap</b>.</span></p>`;
+  if (empty) return `${homeHead()}<p class="sub">Is the text on this screen readable?</p>${tiles}${tip}`;
+  const rows = [['Harbor landing page','staging.harborlabs.dev','light',4,'screenshot'],['Onboarding, step 2','Screenshot · Nov 19','dark',1,'screenshot'],['Conference signage','Photo · Nov 14','light',0,'photo']];
+  return `${homeHead()}
+  <p class="sub">Is the text on this screen readable?</p>
+  ${tiles}
+  ${tip}
+  ${meter()}
+  <div class="sec" style="display:flex;justify-content:space-between;align-items:center">Recent audits <button class="btn sm" data-go="archive">See all</button></div>
   <div class="card" style="padding:4px 14px">
-    ${[['Harbor landing page','staging.harborlabs.dev','light',4],['Onboarding, step 2','Screenshot · Nov 19','dark',1],['Conference signage','Photo · Nov 14','light',0]].map(([a,b,m,f],i)=>`
-    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-go="audit" data-mode="${m}">
+  ${rows.map(([a,b,m,f,src])=>`<button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-go="audit" data-reopen="1" data-mode="${m}" data-source="${src}">
       <span class="thumb" style="background:${PAL[m].bg};color:${PAL[m].sub}"><i style="width:80%"></i><i style="width:55%"></i><i style="width:70%;background:${PAL[m].ctabg}"></i></span>
       <span class="grow"><b>${a}</b><small>${b}</small></span>
       <span class="chip ${f?'fail':'pass'}">${f?f+' fail':'All pass'}</span>
     </button>`).join('')}
-  </div>
-  <p class="disc">Automated contrast sampling only. Manual review is required for compliance.</p>`;
+  </div>`;
 }
-
 function audit(){
   const sm = summary(S.shotMode);
   const list = compute(S.shotMode).slice().sort((a,b)=>({fail:0,manual:1,pass:2}[a.status]-{fail:0,manual:1,pass:2}[b.status]));
-  return `
-  <div class="navtitle"><h2>Audit</h2><button class="btn sm" data-toast="Share PNG with overlays">${ic('share')} Share</button></div>
+  const quota = S.scene==='quota' || S.auditScene==='quota' && S.scene==='pair' ? `<div class="card" style="margin-bottom:12px"><b>0 of 10 free audits left</b><p class="sub" style="margin:6px 0 10px">This check is done and stays on screen. Another audit needs Pro.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-go="paywall">Go Pro</button><button class="btn" data-go="audit" data-source="screenshot">Try another audit</button></div></div>` : '';
+  const tipCard = S.tipDone || S.scene!=='audit' ? '' : `<div class="card tipcard"><b>First audit?</b><p class="sub" style="margin:4px 0 10px">Tap a red ✕ on the picture, or a row below, to see the contrast and the smallest fix.</p><div class="fixrow" style="margin:0"><button class="btn sm pri" data-tip-done>Got it</button></div></div>`;
+  return `${auditToolbar('Audit')}
+  ${tipCard}
+  ${quota}
   <div class="seg" role="group" aria-label="Screenshot appearance" style="margin-bottom:10px">
     <button data-shot="light" aria-pressed="${S.shotMode==='light'}">Light version</button>
     <button data-shot="dark" aria-pressed="${S.shotMode==='dark'}">Dark version</button>
   </div>
-  ${shotHTML(S.shotMode)}
+  <div class="seg" role="group" aria-label="View as" style="margin-bottom:10px">
+    ${[['none','Normal'],['protanopia','Protan'],['deuteranopia','Deutan'],['tritanopia','Tritan']].map(([k,l])=>`<button data-sim="${k}" aria-pressed="${S.sim===k}">${l}</button>`).join('')}
+  </div>
+  <div style="${S.sim==='none'?'':`filter:url(#f-${S.sim})`}">${shotHTML(S.shotMode,{marks:S.sim==='none'})}</div>
+  ${S.sim==='none'?'':'<p class="disc" style="margin-top:6px">Color-blind preview (Pro). Marks are hidden while you view as another vision type. Ratios here are not WCAG results.</p>'}
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px" aria-live="polite">
     <span class="chip fail">${sm.f} fail</span><span class="chip warn">${sm.m} manual</span><span class="chip pass">${sm.ok} pass</span>
   </div>
-  <p class="sub" style="margin:0 0 6px">Tap a marker or a row. Dashed outlines sit on gradients or images, where auto sampling can be wrong.</p>
-  <div class="card" style="padding:4px 14px">
-  ${list.map(p=>`<button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-pair="${p.id}">
-     <span class="grow"><b>${p.label}</b><small>${p.kind==='ui'?'UI part · needs 3:1':p.kind==='manual'?'Sample it by hand':(p.large?'Large text · needs 3:1':'Text · needs 4.5:1')}</small></span>
-     ${p.status==='manual'?'<span class="chip warn">Manual</span>':`<span class="chip ${p.status}">${p.r.toFixed(2)}:1 ${p.status==='pass'?'✓':'✕'}</span>`}
-  </button>`).join('')}
-  </div>
-  <button class="btn block" style="margin-top:12px" data-toast="Tap the foreground, then the background, on the frozen image">${ic('scan')} Add a pair by hand</button>
+  <p class="sub" style="margin:0 0 6px">Tap a mark or a row. A dashed outline is on a gradient or a photo, where one automatic number would be a guess. A fail also has an ✕, so status is not color alone.</p>
+  ${pairList(list)}
+  ${estimateLine()}
   <p class="disc">Automated contrast sampling only. Manual review is required for compliance.</p>`;
 }
-
+function nothing(){
+  return `${auditToolbar('Audit')}
+  ${shotHTML(S.shotMode,{marks:false})}
+  <div class="empty"><b style="color:var(--a-ink)">Text detection found nothing</b><p>Sample a pair by hand. The button is in the toolbar.</p></div>
+  <p class="disc">Automated contrast sampling only. Manual review is required for compliance.</p>`;
+}
+function gradient(){
+  const regions = [{id:'g1',label:'Title on the poster',box:[8,18,84,16]},{id:'g2',label:'Price on the poster',box:[8,62,50,12]}];
+  return `${auditToolbar('Audit')}
+  <p class="sub">Photo · almost all gradient</p>
+  <div class="shotwrap"><div class="shot" data-kind="poster" style="background:linear-gradient(160deg,#ffb067,#fff1c9 55%,#e07a3d)" role="img" aria-label="Photo of a gradient poster">
+    <div class="t" style="left:8%;top:18%;width:84%;height:16%;color:#fff">Saturday market</div>
+    <div style="left:8%;top:62%;width:50%;height:12%;color:#fff;font-weight:800;font-size:1.4em">$8</div>
+  </div>
+  <div class="marks">${S.pick?'':regions.map(r=>`<button class="mark manual" style="${pos(r.box)}" data-manual="${r.id}" aria-label="${r.label}: needs a manual check"></button>`).join('')}</div></div>
+  <div class="card" style="padding:4px 14px;margin-top:12px">${regions.map(r=>`<button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-manual="${r.id}"><span class="grow"><b>${r.label}</b><small>Sample it by hand</small></span><span class="chip warn">Manual</span></button>`).join('')}</div>
+  ${estimateLine()}
+  <p class="disc">Automated contrast sampling only. Manual review is required for compliance.</p>`;
+}
+function camera(){
+  return `<div class="cam">
+    <div class="viewfinder" data-kind="poster">
+      <p class="est-pill">A photo is an estimate of what the camera saw. Use a screenshot or the browser for apps and sites.</p>
+      <div class="focus" aria-hidden="true"></div>
+      <div class="sign" style="transform:scale(${S.zoom});transform-origin:0 0">Saturday market<br>$8</div>
+      <div class="zoom-row" role="group" aria-label="Zoom">${[0.5,1,2,5].map(z=>`<button type="button" data-zoom-set="${z}" aria-pressed="${S.zoom===z}" aria-label="${z} times zoom">${z===S.zoom?z+'×':z}</button>`).join('')}</div>
+    </div>
+    <div class="cam-bar">
+      <button class="cancel" data-go="home">Cancel</button>
+      <button class="shutter" data-shutter aria-label="Shutter"><span></span></button>
+      <span class="cam-thumb" aria-hidden="true"></span>
+    </div>
+  </div>`;
+}
+function cameraDenied(){
+  return `${navBar('Camera')}
+  <div class="empty"><b style="color:var(--a-ink)">Camera access is off</b><p>A11y Snap uses the camera for signs, posters, and menus.</p>
+  <button class="btn" data-toast="This opens iOS Settings">Open Settings</button>
+  <button class="btn pri" data-go="audit" data-source="screenshot" style="margin-top:8px">Import a photo instead</button></div>`;
+}
+function welcome(){
+  return `${navBar('A11y Snap', {back:false, large:true})}
+  <p class="sub" style="font-size:1rem;color:var(--a-ink)">A contrast spot-checker. Point it at a screen, a page, or a sign, and it tells you which text is hard to read and the smallest change that fixes it.</p>
+  <div class="group">
+    <div class="row"><span class="grow"><b>Designers and developers</b><small>Check a screenshot or a live page against WCAG, then copy the fix.</small></span></div>
+    <div class="row"><span class="grow"><b>QA and accessibility reviewers</b><small>Build a report of every failing pair, light and dark.</small></span></div>
+    <div class="row"><span class="grow"><b>Anyone with a low-vision user in mind</b><small>Photograph a menu, sign, or poster and see whether it reads.</small></span></div>
+  </div>
+  <button class="btn pri block" data-go="home" style="margin-top:12px">Continue</button>
+  <p class="disc">The check stays on this phone. Nothing you audit is uploaded. Camera access is asked only when you tap Camera.</p>`;
+}
+function settings(){
+  const on = (k,v) => v ? ' aria-pressed="true"' : ' aria-pressed="false"';
+  return `${navBar('Settings', {gear:false})}
+  <div class="sec">Pro</div>
+  <div class="group">
+    <div class="row"><span class="grow"><b>Free</b><small>${S.auditsLeft} of 10 audits left</small></span><button class="btn sm pri" data-go="paywall">Go Pro</button></div>
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-toast="Restore looks for an existing purchase"><span class="grow"><b>Restore Purchases</b></span></button>
+  </div>
+  <div class="sec">Audits</div>
+  <div class="group">
+    <div class="row" style="display:block"><b>Default export</b>
+      <div class="seg" role="group" aria-label="Default export" style="margin-top:8px">${[['css','CSS'],['swiftui','SwiftUI'],['tailwind','Tailwind']].map(([k,l])=>`<button data-exp="${k}"${on('e',S.exp===k)}>${l}</button>`).join('')}</div>
+    </div>
+    <div class="row" style="display:block"><b>List highlight</b>
+      <div class="seg" role="group" aria-label="List highlight" style="margin-top:8px">${[['aa','AA'],['aaa','AAA']].map(([k,l])=>`<button data-highlight="${k}"${on('h',S.highlight===k)}>${l}</button>`).join('')}</div>
+    </div>
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-haptics><span class="grow"><b>Haptics</b><small>On a sample, a copy, and a pass or fail</small></span><span class="chip">${S.haptics?'On':'Off'}</span></button>
+    <div class="row"><span class="grow"><small>Free keeps the full image for the last 3 audits.</small></span></div>
+  </div>
+  <div class="sec">Appearance</div>
+  <div class="group">
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-toast="Appearance follows the system. Change it in iOS Settings."><span class="grow"><b>Follows your system</b><small>No theme switch in the app</small></span></button>
+  </div>
+  <div class="sec">Privacy</div>
+  <div class="group">
+    <div class="row"><span class="grow"><small>Audits stay on this device. Pages and photos are not uploaded.</small></span></div>
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-go="noperm"><span class="grow"><b>Camera</b><small>Permission shortcut</small></span></button>
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-toast="Audits deleted on this device"><span class="grow"><b>Delete all audits</b></span></button>
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-toast="Export is a file of your audits"><span class="grow"><b>Export my data</b></span></button>
+  </div>
+  <div class="sec">Help</div>
+  <div class="group">
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-toast="Mail, with version 1.0 (1) filled in"><span class="grow"><b>Send feedback</b></span></button>
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-toast="The review prompt waits until a fix is copied"><span class="grow"><b>Rate A11y Snap</b></span></button>
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-replay><span class="grow"><b>Replay welcome and tips</b><small>What A11y Snap is for, and who uses it</small></span></button>
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-toast="Opens the iOS share sheet with the App Store link"><span class="grow"><b>Share A11y Snap</b></span></button>
+    <a class="row" href="https://ddworkin.github.io/a11ysnap/support/"><span class="grow"><b>Support</b></span></a>
+    <a class="row" href="https://ddworkin.github.io/a11ysnap/privacy/"><span class="grow"><b>Privacy Policy</b></span></a>
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-toast="A11y Snap aims to meet the contrast rules it checks, including its own screens."><span class="grow"><b>Accessibility statement</b></span></button>
+  </div>
+  <div class="sec">About</div>
+  <div class="group">
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-toast="Release notes for this version"><span class="grow"><b>What’s new</b></span></button>
+    <button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-toast="Open source and image credits"><span class="grow"><b>Acknowledgements</b></span></button>
+    <div class="row"><span class="grow"><b>Version 1.0 (1)</b><small>Pronounced “alley snap.”</small></span></div>
+  </div>`;
+}
+function paywall(){
+  return `${navBar('A11y Snap Pro')}
+  <div class="card"><b>Everything in the free check, plus</b>
+  <div class="row"><span class="grow"><b>PDF report</b></span></div>
+  <div class="row"><span class="grow"><b>Save light and dark</b></span></div>
+  <div class="row"><span class="grow"><b>Batch a few screenshots</b></span></div>
+  <div class="row"><span class="grow"><b>Color-blind preview</b></span></div>
+  <div class="row"><span class="grow"><b>History past the last 3</b></span></div>
+  <button class="btn pri block" data-toast="Purchase sheet opens here" style="margin-top:12px">Go Pro</button>
+  <button class="btn block" data-toast="Restore looks for an existing purchase" style="margin-top:8px">Restore Purchases</button></div>`;
+}
+function archive(){
+  const rows = [['Harbor landing page','Nov 21',4],['Onboarding, step 2','Nov 19',1],['Conference signage','Nov 14',0]];
+  return `${navBar('All audits')}
+  <div class="card" style="padding:4px 14px">${rows.map(([a,b,f])=>`<div class="row"><span class="grow"><b>${a}</b><small>${b}</small></span><span class="chip ${f?'fail':'pass'}">${f?f+' fail':'All pass'}</span></div>`).join('')}</div>
+  <div class="card" style="margin-top:12px"><b>Older audits are part of Pro</b><p class="sub" style="margin:6px 0 10px">Free keeps the full image for the last 3.</p><button class="btn pri" data-go="paywall">Go Pro</button></div>`;
+}
 function browser(){
-  const mode = S.browserMode==='system' ? (S.theme) : S.browserMode;
+  const mode = S.browserMode==='system' ? S.theme : S.browserMode;
   const sm = summary(mode);
-  return `
-  <div class="navtitle"><h2>Browser</h2><span class="chip pro">Dual audit: Pro</span></div>
-  <div class="url">${ic('back')}${ic('fwd')}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem" aria-label="Address">staging.harborlabs.dev</span>${ic('reload')}</div>
+  const atStart = S.histAt<=0, atEnd = S.histAt>=S.hist.length-1;
+  return `<div class="browsertop">
+    <button type="button" class="textbtn" data-back>Done</button>
+    <div class="addr">
+      <span class="lock" aria-hidden="true">${ic('lock')}</span>
+      <input id="addr" type="url" inputmode="url" aria-label="Address" value="${S.url}" autocomplete="off" spellcheck="false">
+      <button type="button" data-reload aria-label="Reload">${ic('reload')}</button>
+    </div>
+  </div>
   <div class="seg" role="group" aria-label="Page appearance" style="margin:10px 0">
     ${['light','dark','system'].map(m=>`<button data-bmode="${m}" aria-pressed="${S.browserMode===m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}
   </div>
   ${shotHTML(mode,{marks:S.scanned})}
   <div style="margin-top:12px">
-  ${S.scanning ? `<div class="card" role="status"><b>Reading styles…</b><div class="meter" style="margin-top:8px"><span style="width:60%"></span></div></div>`
+  ${S.scanning ? `<div class="card" role="status"><b>Reading styles…</b></div>`
    : S.scanned ? `<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><span class="chip fail">${sm.f} fail</span><span class="chip warn">${sm.m} manual</span><span class="chip pass">${sm.ok} pass</span></div>
-       <small style="color:var(--a-muted)">Read 41 visible elements as the <b>${mode}</b> page. Skipped: 1 canvas, 1 cross-origin iframe, 1 gradient. Scroll and scan again to cover more of the page.</small>
-       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm pri" style="flex:1" data-go="audit" data-mode="${mode}">Open full audit</button><button class="btn sm" style="flex:1" data-toast="Saved a ${mode === 'light' ? 'dark' : 'light'} capture too (Pro)">Light + dark</button></div></div>`
-   : `<button class="btn pri block" data-scan>${ic('scan')} Scan viewport</button><p class="sub" style="margin-top:8px">Audits only what is on screen. Sites with their own theme toggle: tap it, then scan again.</p>`}
+       <small style="display:block;margin-bottom:6px"><b>Saved to Recent audits.</b> Tapping Done keeps it.</small><small style="color:var(--a-muted)">Read 41 visible elements as the <b>${mode}</b> page. Skipped: 1 canvas, 1 cross-origin iframe, 1 gradient. Scroll and scan again to cover more of the page.</small>
+       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm pri" data-go="audit" data-source="web" data-mode="${mode}">Open full audit</button><button class="btn sm" data-toast="Saved the light and dark captures (Pro)">Save light and dark</button></div></div>`
+   : `<p class="sub">Audits only what is on screen. Sites with their own theme control: tap it, then scan again.</p>`}
   </div>
   <p class="disc">Page content is read on device and never uploaded.</p>`;
 }
-
+function browserError(){
+  return `${navBar('Browser')}
+  <div class="empty"><b style="color:var(--a-ink)">Could not load that page</b><p>${S.url} did not respond.</p>
+  <div class="fixrow" style="justify-content:center"><button class="btn pri" data-retry>Retry</button><button class="btn" data-back>Cancel</button></div></div>`;
+}
 function report(){
+  if (S.reportSource==='none') return `${navBar('Report')}<div class="empty"><b style="color:var(--a-ink)">No report yet</b><p>Audit a screenshot to build a report.</p></div>`;
   const L = summary('light'), D = summary('dark');
   const fails = compute('light').filter(p=>p.status==='fail');
+  const photo = S.reportSource==='photo';
   const filt = S.sim==='none' ? '' : `filter:url(#f-${S.sim})`;
-  return `
-  <div class="navtitle"><h2>Report</h2><span class="chip pro">Pro</span></div>
+  const flips = flipsFor(S.sim);
+  const flipCopy = S.sim==='none' ? '' : (flips.length
+    ? `<ul>${flips.map(f=>`<li>${f.mode === 'dark' ? 'Dark' : 'Light'} ${f.label} ${f.from?'passes':'fails'} at ${f.r.toFixed(2)}:1 and ${f.from?'fails':'passes'} under this simulation (${f.r2.toFixed(2)}:1). Simulation estimate, not a WCAG result.</li>`).join('')}</ul>`
+    : `<p>No pair changes pass/fail under this simulation.</p>`);
+  return `${navBar('Report', {extra:'<span class="chip pro">Pro</span>'})}
   <div class="card">
-    <div class="report-head"><b style="font-size:1.05rem">Contrast report</b><br><small style="color:var(--a-muted)">staging.harborlabs.dev · Nov 21, 2026 · Release 2.4</small></div>
+    <div class="report-head"><b>Contrast report</b><br><small style="color:var(--a-muted)">${photo?'Conference signage · photo':'staging.harborlabs.dev'} · Nov 21, 2026</small></div>
     <div class="grid2">
-      <div><div class="sec" style="margin:0 0 4px">Light</div><span class="ratio" style="font-size:2rem">${L.f}</span> <small>fail of ${L.total}</small></div>
-      <div><div class="sec" style="margin:0 0 4px">Dark</div><span class="ratio" style="font-size:2rem">${D.f}</span> <small>fail of ${D.total}</small></div>
+      <div><div class="sec" style="margin:0 0 4px">Light</div><span class="ratio">${L.f}</span> <small>fail of ${L.total}</small></div>
+      <div><div class="sec" style="margin:0 0 4px">Dark</div><span class="ratio">${D.f}</span> <small>fail of ${D.total}</small></div>
     </div>
     <div class="sec">Failing in light, with a suggested fix</div>
     <table><thead><tr><th>Item</th><th>Ratio</th><th>Fix</th></tr></thead><tbody>
-    ${fails.map(p=>{const fix=nudgeToPass(p.fgHex,p.bgHex,need(p));return `<tr><td>${p.label}</td><td>${p.r.toFixed(2)}</td><td><span class="sw" style="background:${p.fgHex}"></span>→<span class="sw" style="background:${fix};margin-left:4px"></span><span class="hex">${fix}</span></td></tr>`}).join('')}
+    ${fails.map(p=>{const fix=smallestFix(p.fgHex,p.bgHex,p.target); const hex=fix?fix.c:p.fgHex; return `<tr><td>${p.label}</td><td>${p.r.toFixed(2)}</td><td><span class="sw" style="background:${p.fgHex}"></span>→<span class="sw" style="background:${hex};margin-left:4px"></span><span class="hex">${hex}</span></td></tr>`;}).join('')}
     </tbody></table>
-    <p class="disc">Automated contrast sampling only. Manual review is required for compliance. ${L.m} item(s) on gradients were not auto-checked.</p>
+    <p class="disc">Automated contrast sampling only. Manual review is required for compliance. ${L.m} item on a gradient was not auto-checked.${photo?' Estimate. These ratios are what the camera recorded.':''}</p>
   </div>
   <div class="sec">Color-blind preview</div>
   <div class="seg" role="group" aria-label="Simulation" style="margin-bottom:10px">
     ${[['none','Normal'],['protanopia','Protan'],['deuteranopia','Deutan'],['tritanopia','Tritan']].map(([k,l])=>`<button data-sim="${k}" aria-pressed="${S.sim===k}">${l}</button>`).join('')}
   </div>
-  ${shotHTML('light',{marks:false,filter:filt})}
-  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn pri" style="flex:1" data-toast="PDF ready to share">${ic('doc')} Export PDF</button><button class="btn" style="flex:1" data-toast="PNG with overlays saved">${ic('share')} PNG</button></div>`;
+  <div style="${filt}">${shotHTML('light',{marks:false})}</div>
+  <p class="disc">Rough preview. These color filters are not the Machado matrices the app uses.</p>
+  <div class="card" style="margin-top:8px">${flipCopy||'<p style="margin:0">Choose a simulation to see whether any pair changes pass or fail.</p>'}</div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn pri" data-fixall>Fix all</button><button class="btn" data-toast="${photo?'PDF ready. Estimate: ratios are what the camera recorded.':'PDF ready to share'}">${ic('doc')} Export PDF</button><button class="btn" data-toast="${photo?'PNG shared. Estimate: ratios are what the camera recorded.':'PNG with overlays ready to share'}">${ic('share')} PNG</button></div>
+  <div class="seg" role="group" aria-label="Fix all format" style="margin-top:10px">${[['css','CSS'],['swiftui','SwiftUI'],['tailwind','Tailwind']].map(([k,l])=>`<button data-exp="${k}" aria-pressed="${S.exp===k}">${l}</button>`).join('')}</div>`;
 }
-
 function shareScene(){
-  return `
-  <div style="position:relative;margin:-8px -16px -24px;min-height:660px;background:#e9ecf1;color:#14161a;overflow:hidden">
-    <div style="padding:14px 16px;font:600 .8rem var(--font);display:flex;justify-content:space-between"><span>Safari · staging.harborlabs.dev</span><span>Screenshot taken</span></div>
-    <div style="padding:0 16px">${shotHTML('light',{marks:false})}</div>
-    <div class="dim"></div>
-    <div class="share" style="background:#f6f6f3;color:#14161a" role="dialog" aria-label="Share sheet">
+  const sheet = S.shareOpen ? `<div class="dim"></div><div class="share" role="dialog" aria-label="Share sheet">
       <div class="grab"></div>
-      <div class="appicons" aria-label="Share targets">
-        <div><i>${ic('copy')}</i>Copy</div><div><i>${ic('doc')}</i>Notes</div>
-        <div class="me"><i>${ic('scan')}</i><b style="color:#14161a">A11y Snap</b></div>
-        <div><i>${ic('share')}</i>Slack</div><div><i>${ic('image')}</i>Save</div>
-      </div>
-      <div class="card" style="background:#fff;color:#14161a;border-color:#e2e1dc">
-        <div style="display:flex;gap:12px;align-items:center">
-          <span class="thumb" style="background:#fff;color:#9AA0A8"><i style="width:80%"></i><i style="width:55%"></i><i style="width:70%;background:#8FB8FF"></i></span>
-          <span style="flex:1"><b>A11y Snap</b><br><small style="color:#5b606a">Quick look: ${summary('light').f} of ${summary('light').total} items fail AA</small></span>
-        </div>
-        <button class="btn pri block" style="margin-top:12px;background:#1b4dff;color:#fff" data-go="audit" data-mode="light">Open in A11y Snap</button>
-        <p class="disc" style="color:#5b606a">Counts only. The full audit runs in the app.</p>
-      </div>
-    </div>
+      <div class="appicons">${[['copy','Copy'],['doc','Notes'],['scan','A11y Snap'],['share','Slack'],['image','Save']].map(([n,l],i)=>`<div class="${i===2?'me':''}"><i>${ic(n)}</i>${i===2?`<b style="color:var(--a-ink)">${l}</b>`:l}</div>`).join('')}</div>
+      <div class="card"><b>Saved. Open A11y Snap to see the audit.</b><p class="sub" style="margin-top:6px">The image is saved for the app. This extension does not run the audit.</p>
+      <button class="btn block" data-done>Done</button></div>
+    </div>` : '';
+  return `<div class="share-stage">
+    <div style="padding:14px 16px;font-weight:600;font-size:.8rem;display:flex;justify-content:space-between;background:#e9ecf1;color:#14161a"><span>Safari · staging.harborlabs.dev</span><span>Screenshot taken</span></div>
+    <div style="padding:0 16px 80px;background:#e9ecf1">${shotHTML('light',{marks:false})}</div>
+    ${sheet}
   </div>`;
 }
-
-/* ---------- pair detail sheet ---------- */
-function pairSheet(){
-  const p = compute(S.shotMode).find(x=>x.id===S.sel); if(!p) return '';
-  const P = PAL[S.shotMode];
-  if (p.kind==='manual') return `
-   <div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="${p.label}" data-stop>
+function manualSheet(title){
+  return `<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="${title}" data-stop>
     <div class="grab"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${p.label}</h3><button class="btn sm" data-close aria-label="Close">${ic('x')}</button></div>
-    <div class="card" style="margin:12px 0;background:var(--a-warn-bg);border-color:transparent"><b style="color:var(--a-warn)">Needs a manual sample</b><p style="margin:6px 0 0;font-size:.9rem">The background here is a gradient, so one number would be a guess. Freeze the image and tap the text, then the lightest and darkest background spots.</p></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${title}</h3><button class="btn sm" data-close aria-label="Close">${ic('x')}</button></div>
+    <div class="card" style="margin:12px 0;background:var(--a-warn-bg);border-color:transparent"><b style="color:var(--a-warn)">Needs a manual sample</b><p style="margin:6px 0 0">The background is a gradient, so one number would be a guess. Freeze the image and tap the text, then the lightest and darkest background spots.</p></div>
     <div class="grid2"><button class="btn" data-toast="Sampled light end: 2.9:1">Sample light end</button><button class="btn" data-toast="Sampled dark end: 2.1:1">Sample dark end</button></div>
-    <p class="disc">The text is white on orange-to-yellow. Both ends will be checked and the worse one reported.</p>
-   </div></div>`;
-  return `
-  <div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="${p.label} contrast" data-stop>
+    <p class="disc">Both ends are checked and the worse one is reported.</p>
+    ${S.source==='photo' ? '<p class="disc">Estimate. These ratios are what the camera recorded, not the ink or a screen’s real colors.</p>' : ''}
+  </div></div>`;
+}
+function currentPair(){
+  if (S.customPair && S.sel==='sample') return S.customPair;
+  return compute(S.shotMode).find(x=>x.id===S.sel);
+}
+function pairSheet(){
+  const p = currentPair();
+  if (!p || p.kind==='manual') return manualSheet(p?p.label:'Gradient banner text');
+  return `<div class="scrim" data-close><div class="sheet glass-approx" role="dialog" aria-modal="true" aria-label="${p.label} contrast" data-stop>
     <div class="grab"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">${p.label}</h3><button class="btn sm" data-close aria-label="Close">${ic('x')}</button></div>
+    <p class="sr">The sheet is a translucent stand-in for an iOS 26 glass sheet.</p>
     <div id="pTop">${pairTop(p)}</div>
-    ${p.kind==='text'?`<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-large ${pairState(p).large?'checked':''}> Treat as large text (18pt, or 14pt bold)</label>`:''}
-    <div class="sec">Nudge to pass</div>
+    ${p.kind==='text' && !S.fontKnown ? `<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-large ${pairState(p).large?'checked':''}> Treat as large text (18pt, or 14pt bold)</label>`:''}
+    <div class="sec">Fine-tune</div>
     <div class="seg" role="group" aria-label="What to adjust"><button data-adj="fg" aria-pressed="${S.adjust==='fg'}">Adjust foreground</button><button data-adj="bg" aria-pressed="${S.adjust==='bg'}">Adjust background</button></div>
     <label class="sr" for="nudge">Nudge amount</label>
-    <input id="nudge" type="range" min="0" max="100" value="${Math.round((S.shift||0)*100)}" style="margin-top:8px">
-    <div style="display:flex;gap:8px;margin-top:4px"><button class="btn sm pri" data-autonudge style="flex:1">Smallest fix to pass</button><button class="btn sm" data-reset style="flex:1">Reset</button></div>
+    <input id="nudge" type="range" min="0" max="100" value="${Math.round((S.shift||0)*100)}">
+    <p id="readout" class="disc" style="margin-top:0">${readout()}</p>
     <div class="sec">Export</div>
     <div class="seg" role="group" aria-label="Export format">${[['css','CSS'],['swiftui','SwiftUI'],['tailwind','Tailwind']].map(([k,l])=>`<button data-exp="${k}" aria-pressed="${S.exp===k}">${l}</button>`).join('')}</div>
     <pre class="code" id="codeOut" tabindex="0">${pairCode(p)}</pre>
     <button class="btn block" data-copy>${ic('copy')} Copy</button>
     <p class="disc">A suggestion, not a guarantee. Check the result in context.</p>
+    ${S.source==='photo' ? '<p class="disc">Estimate. These ratios are what the camera recorded, not the ink or a screen’s real colors.</p>' : ''}
   </div></div>`;
 }
-/** Which extreme the adjusted color moves toward: away from the other color. */
-function endFor(p){ const a=S.adjust==='fg'?p.fgHex:p.bgHex, o=S.adjust==='fg'?p.bgHex:p.fgHex; return lum(a)>lum(o)?'#FFFFFF':'#000000'; }
-/** Current fg/bg after the nudge, plus the ratio and the target it is judged against. */
 function pairState(p){
-  const large = p.kind==='text' ? (S.large===null ? p.large : S.large) : false;
-  const target = p.kind==='ui' ? 3 : (large?3:4.5);
+  const large = S.fontKnown ? p.large : (S.large===null ? p.large : S.large);
+  const target = needOf(p, large);
+  const base = S.adjust==='fg' ? p.fgHex : p.bgHex;
+  const other = S.adjust==='fg' ? p.bgHex : p.fgHex;
+  const fix = smallestFix(base, other, target);
+  const end = S.end || (fix ? fix.end : '#000000');
   const shift = S.shift||0;
-  const end = endFor(p);
-  const fg = S.adjust==='fg' ? mix(p.fgHex,end,shift) : p.fgHex;
-  const bg = S.adjust==='bg' ? mix(p.bgHex,end,shift) : p.bgHex;
-  return {large,target,fg,bg,r:ratio(fg,bg)};
+  const moved = mix(base, end, shift);
+  const fg = S.adjust==='fg' ? moved : p.fgHex;
+  const bg = S.adjust==='bg' ? moved : p.bgHex;
+  return {large, target, fg, bg, r:ratio(fg,bg), fix, base, other};
+}
+function readout(){
+  const end = S.end==='#FFFFFF' ? 'white' : 'black';
+  return `${Math.round((S.shift||0)*100)}% toward ${end}`;
 }
 function pairTop(p){
-  const {large,target,fg,bg,r} = pairState(p);
-  const chk = (lab,ok) => `<div style="background:${ok?'var(--a-pass-bg)':'var(--a-fail-bg)'};color:${ok?'var(--a-pass)':'var(--a-fail)'}"><span>${lab}</span><span>${ok?'Pass ✓':'Fail ✕'}</span></div>`;
-  return `<div class="swatch" style="background:${bg};color:${fg};margin:12px 0">
-      <span style="font-size:${large||p.kind==='ui'?'2rem':'1.1rem'};font-weight:${large?800:600}">${p.kind==='ui'?'◐ Aa':'Aa The quick brown fox'}</span>
-      <span class="hex">${fg} on ${bg}</span>
+  const st = pairState(p);
+  const chk = (lab,ok) => `<div style="background:${ok?'var(--a-pass-bg)':'var(--a-fail-bg)'};color:${ok?'var(--a-pass)':'var(--a-fail)'}"><span>${lab}</span><span>${ok?'Pass':'Fail'}</span></div>`;
+  const measured = p.r || ratio(p.fgHex, p.bgHex);
+  const use = st.fix
+    ? `<div class="fixrow"><button class="btn pri" data-use>Use ${st.fix.c}</button><button class="btn" data-reset>Reset</button></div>`
+    : `<div class="fixrow"><button class="btn pri" data-switch-side>This side cannot pass. Adjust ${S.adjust==='fg'?'background':'foreground'}</button><button class="btn" data-reset>Reset</button></div>`;
+  const was = Math.abs(st.r - measured) > 0.02 ? `<p class="disc" style="margin:4px 0 0">Was ${measured.toFixed(2)}:1</p>` : '';
+  return `<div class="swatch" style="background:${st.bg};color:${st.fg};margin:12px 0 4px">
+      <span style="font-size:${st.large||p.kind==='ui'?'1.35rem':'1.05rem'};font-weight:${st.large?800:600};white-space:normal">${p.sample||SAMPLE[p.id]||p.label}</span>
     </div>
-    <div style="display:flex;align-items:baseline;gap:10px"><span class="ratio" aria-live="polite">${r.toFixed(2)}</span><span style="font-weight:700">: 1</span>
-      <span class="chip ${r>=target?'pass':'fail'}" style="margin-left:auto">${r>=target?'Meets '+target+':1':'Needs '+target+':1'}</span></div>
-    ${p.kind==='text'?`<div class="checks">${chk('AA normal',r>=4.5)}${chk('AA large',r>=3)}${chk('AAA normal',r>=7)}${chk('AAA large',r>=4.5)}</div>`
-     :`<div class="checks">${chk('1.4.11 UI part',r>=3)}<div style="background:var(--a-fill)"><span>Target</span><span>3 : 1</span></div></div>`}`;
+    ${use}
+    ${p.note?`<p class="disc" style="margin:8px 0 0">${p.note}</p>`:''}
+    <p class="hex" style="margin:4px 0 0">${st.fg} on ${st.bg}</p>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:8px"><span class="ratio" aria-live="polite">${st.r.toFixed(2)}:1</span>
+      <span class="chip ${st.r+1e-9>=st.target?'pass':'fail'}" style="margin-left:auto">${st.r+1e-9>=st.target?'Meets '+st.target+':1':'Needs '+st.target+':1'}</span></div>
+    ${was}
+    ${p.kind==='text'
+      ? `<div class="checks">${chk('AA normal',st.r>=4.5)}${chk('AA large',st.r>=3)}${chk('AAA normal',st.r>=7)}${chk('AAA large',st.r>=4.5)}</div>`
+      : `<div class="checks">${chk('1.4.11 UI part',st.r>=3)}<div style="background:var(--a-fill)"><span>Target</span><span>3:1</span></div></div>`}`;
 }
 function pairCode(p){
   const {fg,bg} = pairState(p);
-  return {css:`--${p.id}-fg: ${fg};\n--${p.id}-bg: ${bg};`,swiftui:`Color(hex: "${fg.slice(1)}") // foreground\nColor(hex: "${bg.slice(1)}") // background`,tailwind:`text-[${fg}] bg-[${bg}]`}[S.exp];
+  return {css:`--${p.id}-fg: ${fg};\n--${p.id}-bg: ${bg};`, swiftui:`Color(hex: "${fg.slice(1)}")\nColor(hex: "${bg.slice(1)}")`, tailwind:`text-[${fg}] bg-[${bg}]`}[S.exp];
 }
-function updatePair(){ const p=compute(S.shotMode).find(x=>x.id===S.sel); $('#pTop').innerHTML=pairTop(p); $('#codeOut').textContent=pairCode(p); }
+function updatePair(){
+  const p = currentPair();
+  if (!p || !$('#pTop')) return;
+  $('#pTop').innerHTML = pairTop(p);
+  const code = $('#codeOut'); if (code) code.textContent = pairCode(p);
+  const rd = $('#readout'); if (rd) rd.textContent = readout();
+}
+function gradientAt(y){
+  if (y < 0.55) return mix('#FFB067','#FFF1C9', y/0.55);
+  return mix('#FFF1C9','#E07A3D', (y-0.55)/0.45);
+}
+function sampleAt(clientX, clientY){
+  const el = document.elementFromPoint(clientX, clientY);
+  const wrap = el && el.closest ? el.closest('.shot, .viewfinder, .shotwrap') : null;
+  const host = wrap ? (wrap.matches('.shot, .viewfinder') ? wrap : wrap.querySelector('.shot')) : document.querySelector('.shot, .viewfinder');
+  if (!host) return '#000000';
+  const r = host.getBoundingClientRect();
+  const y = (clientY - r.top) / Math.max(r.height, 1);
+  if (host.dataset.kind==='poster' || S.auditScene==='gradient') return gradientAt(Math.max(0, Math.min(1, y)));
+  const tagged = el && el.closest ? el.closest('[data-hex]') : null;
+  if (tagged) return tagged.dataset.hex;
+  return (PAL[S.shotMode]||PAL.light).bg;
+}
+function pickOverlay(){
+  if (!S.pick) return '';
+  const msg = S.pick.mode==='ends'
+    ? (S.pick.step===0 ? 'Tap the light end of the background' : 'Tap the dark end of the background')
+    : (S.pick.step===0 ? 'Tap the foreground' : 'Tap the background');
+  return `<div class="pickbar"><b>${msg}</b><button class="btn sm" data-cancel-pick>Cancel</button></div><div class="loupe" id="loupe" hidden><b class="hex">#000000</b></div><div class="cross" id="cross" hidden></div>`;
+}
+function placeLoupe(e){
+  const dev = $('#device').getBoundingClientRect();
+  const loupe = $('#loupe'), cross = $('#cross');
+  if (!loupe || !cross) return;
+  const x = e.clientX - dev.left, y = e.clientY - dev.top;
+  const hex = sampleAt(e.clientX, e.clientY);
+  S.pick.hex = hex;
+  loupe.hidden = false; cross.hidden = false;
+  loupe.style.left = Math.max(8, x - 92) + 'px';
+  loupe.style.top = Math.max(48, y - 100) + 'px';
+  loupe.style.background = hex;
+  loupe.querySelector('.hex').textContent = hex;
+  cross.style.left = (x - 10) + 'px';
+  cross.style.top = (y - 10) + 'px';
+}
+function finishPick(hex){
+  const pick = S.pick;
+  if (pick.step===0){ pick.a = hex; pick.step = 1; render(true); return; }
+  const a = pick.a, b = hex;
+  S.pick = null;
+  S.shift = 0; S.end = null; S.large = null; S.preview = false; S.manualTitle = null;
+  if (pick.mode==='ends'){
+    const text = '#FFFFFF';
+    const r1 = ratio(text, a), r2 = ratio(text, b);
+    const worse = r1 <= r2 ? {bg:a, r:r1, other:b, otherR:r2} : {bg:b, r:r2, other:a, otherR:r1};
+    S.customPair = {id:'sample', label:'Gradient text', kind:'text', fgHex:text, bgHex:worse.bg, large:false, sample:'Saturday market', r:worse.r, target:4.5, note:`Worse end ${worse.bg} at ${worse.r.toFixed(2)}:1. The other end is ${worse.other} at ${worse.otherR.toFixed(2)}:1.`};
+  } else {
+    S.customPair = {id:'sample', label:'Sampled pair', kind:'text', fgHex:a, bgHex:b, large:false, sample:'Sampled text', r:ratio(a,b), target:4.5, note:''};
+  }
+  S.sel = 'sample';
+  S.scene = 'pair';
+  render(false);
+}
+function copyText(txt){
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{}).finally(()=>toast('Copied'));
+}
+function fixAllText(){
+  const fails = compute('light').filter(p=>p.status==='fail');
+  return fails.map(p=>{
+    const fix = smallestFix(p.fgHex, p.bgHex, p.target);
+    const hex = fix ? fix.c : p.fgHex;
+    if (S.exp==='swiftui') return `// ${p.label}\nColor(hex: "${hex.slice(1)}")`;
+    if (S.exp==='tailwind') return `/* ${p.label} */ text-[${hex}]`;
+    return `/* ${p.label} */ --${p.id}-fg: ${hex};`;
+  }).join('\n');
+}
+function takeAddress(){
+  const addr = $('#addr');
+  const url = (addr && addr.value.trim()) || S.url;
+  if (S.hist[S.histAt] !== url){
+    S.hist = S.hist.slice(0, S.histAt+1);
+    S.hist.push(url);
+    S.histAt = S.hist.length-1;
+  }
+  S.url = url;
+  return /offline\.test/i.test(url);
+}
+function atQuota(){
+  if (S.auditsLeft > 0) return false;
+  if (S.stack[S.stack.length-1] !== 'quota') S.stack.push('quota');
+  S.scene = 'quota';
+  S.auditScene = 'quota';
+  S.pick = null;
+  render(false);
+  return true;
+}
 
-/* ============ render + events ============ */
+function bodyFor(scene){
+  const base = scene==='pair' ? (S.auditScene || 'audit') : scene;
+  if (base==='home' || base==='low') return home(false);
+  if (base==='empty') return home(true);
+  if (base==='welcome') return welcome();
+  if (base==='settings') return settings();
+  if (base==='paywall') return paywall();
+  if (base==='archive') return archive();
+  if (base==='share') return shareScene();
+  if (base==='camera') return camera();
+  if (base==='noperm') return cameraDenied();
+  if (base==='nothing') return nothing();
+  if (base==='gradient') return gradient();
+  if (base==='quota' || base==='audit') return audit();
+  if (base==='browser') return browser();
+  if (base==='berror') return browserError();
+  if (base==='report' || base==='noreport') return report();
+  return home(false);
+}
 function renderNav(){
-  $('#scenes').innerHTML = SCENES.map(([id,l])=>`<button data-scene="${id}" aria-current="${S.scene===id}">${l}</button>`).join('');
+  $('#scenes').innerHTML = SCENES.map(([id,l])=>`<button type="button" data-scene="${id}"${S.scene===id?' aria-current="true"':''}>${l}</button>`).join('');
   const cur = SCENES.find(s=>s[0]===S.scene);
   $('#noteH').textContent = cur[1]; $('#noteP').textContent = cur[2];
-  const tab = S.scene==='pair' ? 'audit' : (S.scene==='share' ? 'home' : S.scene);
-  $('#tabbar').innerHTML = TABS.map(([id,l,i])=>`<button data-tab="${id}" aria-current="${tab===id?'page':'false'}">${ic(i)}${l}</button>`).join('');
+  const on = document.querySelector('#scenes button[aria-current="true"]');
+  if (on) on.scrollIntoView({inline:'nearest', block:'nearest'});
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.themeSet===S.theme));
 }
 function render(keepScroll){
   const scr = $('#screen'), y = scr.scrollTop;
-  const sc = S.scene;
-  const body = {home,audit,browser,report,share:shareScene,pair:audit}[sc]();
-  scr.innerHTML = body;
-  $('#overlay').innerHTML = (sc==='pair') ? pairSheet() : '';
-  $('#device').dataset.theme = S.theme;
+  scr.innerHTML = bodyFor(S.scene);
+  const picking = !!S.pick && S.scene!=='pair';
+  $('#overlay').classList.toggle('pass', picking);
+  $('#overlay').innerHTML = S.scene==='pair' ? pairSheet() : (picking ? pickOverlay() : '');
+  $('#glass').innerHTML = glassBar();
+  scr.classList.toggle('withbar', !!$('#glass').innerHTML);
+  $('#device').dataset.theme = S.scene==='camera' ? 'dark' : S.theme;
   renderNav();
-  const w = scr.querySelector('.shot')?.offsetWidth; if(w) scr.querySelectorAll('.shot').forEach(s=>s.style.setProperty('--shotw',w+'px'));
+  const w = scr.querySelector('.shot')?.offsetWidth;
+  if (w) scr.querySelectorAll('.shot').forEach(s=>s.style.setProperty('--shotw', w+'px'));
   if (keepScroll) scr.scrollTop = y;
+  if (S.scene==='pair') requestAnimationFrame(revealSelected);
 }
-function go(scene,opts={}){
+function revealSelected(){
+  const mark = document.querySelector('.mark[aria-pressed="true"]');
+  const sheet = document.querySelector('.sheet');
+  const screen = $('#screen');
+  const dev = document.getElementById('device');
+  if (!mark || !sheet || !screen || !dev) return;
+  const mb = mark.getBoundingClientRect();
+  const sheetTop = sheet.getBoundingClientRect().top;
+  const bandTop = dev.getBoundingClientRect().top + 8;
+  if (mb.bottom > sheetTop - 12) screen.scrollTop += mb.bottom - sheetTop + 12;
+  else if (mb.top < bandTop) screen.scrollTop -= bandTop - mb.top;
+}
+const PILL_STACK = {
+  home:['home'], empty:['empty'], low:['low'], welcome:['welcome'],
+  settings:['home','settings'], paywall:['home','settings','paywall'], archive:['home','archive'],
+  share:['share'], camera:['camera'], noperm:['home','noperm'],
+  audit:['home','audit'], nothing:['home','nothing'], gradient:['home','gradient'], quota:['home','quota'],
+  pair:['home','audit'], browser:['home','browser'], berror:['home','browser','berror'],
+  report:['home','audit','report'], noreport:['home','noreport']
+};
+function setStack(scene, opts){
+  if (opts.fromPill) { S.stack = (PILL_STACK[scene] || [scene]).slice(); return; }
+  if (opts.replace) {
+    if (!S.stack.length) S.stack = [scene];
+    else if (scene!=='pair') S.stack[S.stack.length-1] = scene;
+    return;
+  }
+  if (scene==='home' || scene==='empty' || scene==='low' || scene==='welcome' || scene==='share') { S.stack = [scene]; return; }
+  if (scene==='pair') return;
+  if (S.stack[S.stack.length-1] !== scene) S.stack.push(scene);
+}
+function go(scene, opts={}){
   if (opts.mode) S.shotMode = opts.mode;
-  if (scene!=='pair') { S.sel=null; } else if (!S.sel) { S.sel='sub'; S.large=null; }
-  S.scene = scene; S.shift=null;
-  render(false); if (!opts.noScroll) $('#screen').scrollTop = 0;
+  if (opts.fromPill) {
+    S.manualTitle = null;
+    S.sel = null;
+    S.shift = 0;
+    S.end = null;
+    S.large = null;
+    S.pick = null;
+    S.customPair = null;
+    if (scene==='pair') {
+      S.auditScene = 'audit';
+      S.sel = 'sub';
+      S.source = 'screenshot';
+      S.fontKnown = false;
+    } else if (scene==='gradient') {
+      S.auditScene = 'gradient';
+      S.source = 'photo';
+      S.fontKnown = false;
+    } else if (scene==='audit' || scene==='nothing' || scene==='quota') {
+      S.auditScene = scene;
+      S.source = scene==='quota' ? 'screenshot' : 'screenshot';
+      S.fontKnown = false;
+      if (scene==='quota') S.auditsLeft = 0;
+    } else if (scene==='home') {
+      S.auditsLeft = 7;
+    } else if (scene==='low') {
+      S.auditsLeft = 3;
+    } else if (scene==='report') {
+      S.reportSource = 'screenshot';
+    } else if (scene==='noreport') {
+      S.reportSource = 'none';
+    } else if (scene==='share') {
+      S.shareOpen = true;
+    }
+    setStack(scene, opts);
+    S.scene = scene;
+    render(false);
+    $('#screen').scrollTop = 0;
+    return;
+  }
+  if (opts.source) S.source = opts.source;
+  if (scene==='audit' || scene==='nothing' || scene==='gradient' || scene==='quota') {
+    S.auditScene = scene;
+    if (opts.source) S.fontKnown = opts.source==='web';
+    if (scene==='gradient') S.source = 'photo';
+    if (opts.source) S.source = opts.source;
+  }
+  if (scene==='share') S.shareOpen = true;
+  if (scene==='report') S.reportSource = opts.reportSource || (S.source==='photo' ? 'photo' : 'screenshot');
+  if (scene!=='pair') { S.sel = null; S.manualTitle = null; S.shift = 0; S.end = null; }
+  else if (!S.sel && !S.manualTitle) { S.sel = 'sub'; S.large = null; S.shift = 0; S.end = null; }
+  setStack(scene, opts);
+  S.scene = scene;
+  render(false);
+  if (!opts.noScroll) $('#screen').scrollTop = 0;
+}
+function applySmallest(){
+  const p = currentPair();
+  if (!p) return;
+  const st = pairState(p);
+  if (!st.fix) { S.shift = 0; S.end = null; render(true); return; }
+  S.end = st.fix.end; S.shift = st.fix.p; render(true);
+}
+function startPick(mode){
+  S.pick = {mode, step:0, a:null, hex:'#888888'};
+  S.customPair = null;
+  if (S.scene==='pair') S.scene = S.auditScene || 'audit';
+  render(true);
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('button, [data-close], input'); if (!t) return;
+  const t = e.target.closest('button, [data-close]'); if (!t) return;
   const d = t.dataset;
-  if (d.scene) return go(d.scene);
-  if (d.tab) { return go(d.tab); }
-  if (d.go) return go(d.go, {mode:d.mode});
-  if (d.themeSet) { S.theme = d.themeSet; return render(true); }
-  if (d.shot) { S.shotMode = d.shot; return render(true); }
-  if (d.pair) { S.sel = d.pair; S.scene='pair'; S.large=null; S.shift=null; render(true); const sh=$('.sheet'); if(sh) sh.focus?.(); return; }
-  if (d.close !== undefined && (e.target.closest('[data-stop]')===null || t.tagName==='BUTTON')) { S.scene='audit'; S.sel=null; return render(true); }
-  if (d.bmode) { S.browserMode = d.bmode; S.scanned=false; return render(true); }
-  if (d.scan !== undefined) { S.scanning=true; render(true); setTimeout(()=>{S.scanning=false;S.scanned=true;render(true)},900); return; }
-  if (d.sim) { S.sim = d.sim; return render(true); }
-  if (d.toast) return toast(d.toast);
-  if (d.adj) { S.adjust = d.adj; S.shift = 0; return render(true); }
-  if (d.exp) { S.exp = d.exp; return render(true); }
-  if (d.autonudge !== undefined) {
-    const p = compute(S.shotMode).find(x=>x.id===S.sel); const large = p.kind==='text' ? (S.large===null?p.large:S.large) : false;
-    const target = p.kind==='ui'?3:(large?3:4.5), base = S.adjust==='fg'?p.fgHex:p.bgHex, other = S.adjust==='fg'?p.bgHex:p.fgHex;
-    const end = endFor(p); let s=0; while(s<1 && ratio(S.adjust==='fg'?mix(base,end,s):p.fgHex, S.adjust==='fg'?p.bgHex:mix(base,end,s))<target) s+=.01;
-    S.shift = Math.min(1,s); return render(true);
+  if (d.scene) return go(d.scene, {fromPill:true});
+  if (d.back !== undefined) {
+    if (S.stack.length > 1) S.stack.pop();
+    return go(S.stack[S.stack.length-1] || 'home', {replace:true});
   }
-  if (d.reset !== undefined) { S.shift = 0; return render(true); }
-  if (d.copy !== undefined) { const txt=$('#codeOut').textContent; (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{}).finally(()=>toast('Copied')); return; }
-  if (t.matches('[data-large]')) { S.large = t.checked; return render(true); }
+  if (d.go==='settings' && S.stack.includes('settings')) {
+    S.stack = S.stack.slice(0, S.stack.lastIndexOf('settings')+1);
+    return go('settings', {replace:true});
+  }
+  if (d.go) { if (d.go==='audit' && !d.reopen && atQuota()) return; return go(d.go, {mode:d.mode, source:d.source}); }
+  if (d.themeSet) { S.theme = d.themeSet; return render(true); }
+  if (d.shot) { S.shotMode = d.shot; S.shift = 0; S.end = null; return render(true); }
+  if (d.pair) {
+    const p = compute(S.shotMode).find(x=>x.id===d.pair);
+    if (p && p.kind==='manual') return startPick('ends');
+    S.customPair = null; S.manualTitle = null; S.sel = d.pair; S.scene = 'pair'; S.large = null; S.shift = 0; S.end = null; render(true); return;
+  }
+  if (d.manual) return startPick('ends');
+  if (d.add !== undefined) return startPick(S.auditScene==='gradient' ? 'ends' : 'pair');
+  if (d.cancelPick !== undefined) { S.pick = null; return render(true); }
+  if (d.close !== undefined && (e.target.closest('[data-stop]')===null || t.tagName==='BUTTON')) { S.scene = S.auditScene || 'audit'; S.sel = null; S.manualTitle = null; S.customPair = null; return render(true); }
+  if (d.bmode) { S.browserMode = d.bmode; S.scanned = false; return render(true); }
+  if (d.scan !== undefined) {
+    if (takeAddress()) { S.scanning = false; S.scanned = false; return go('berror'); }
+    if (atQuota()) return;
+    S.scanning = true; render(true);
+    setTimeout(()=>{ S.scanning = false; S.scanned = true; render(true); }, 700);
+    return;
+  }
+  if (d.hist) { S.histAt = Math.max(0, Math.min(S.hist.length-1, S.histAt + Number(d.hist))); S.url = S.hist[S.histAt]; S.scanned = false; if (/offline\.test/i.test(S.url)) return go('berror'); return render(true); }
+  if (d.reload !== undefined) { if (takeAddress()) { S.scanned = false; return go('berror'); } S.scanned = false; return render(true); }
+  if (d.retry !== undefined) {
+    if (/offline\.test/i.test(S.url)) return toast('Still could not load');
+    S.scanned = false; S.scanning = false;
+    if (S.stack[S.stack.length-1]==='berror') S.stack.pop();
+    return go('browser', {replace:true});
+  }
+  if (d.zoomToggle !== undefined) { S.zoomOpen = !S.zoomOpen; return render(true); }
+  if (d.replay !== undefined) { S.tipDone = false; return go('welcome'); }
+  if (d.tipDone !== undefined) { S.tipDone = true; return render(true); }
+  if (d.zoomSet) { S.zoom = Number(d.zoomSet); return render(true); }
+  if (d.zoom) { S.zoom = Math.min(5, Math.max(1, Math.round((S.zoom + Number(d.zoom)) * 10) / 10)); return render(true); }
+  if (d.shutter !== undefined) { if (atQuota()) return; return go('audit', {source:'photo'}); }
+  if (d.report !== undefined) return go('report', {reportSource: S.source==='photo' ? 'photo' : 'screenshot'});
+  if (d.done !== undefined) { S.shareOpen = false; return render(true); }
+  if (d.sim) { S.sim = d.sim; return render(true); }
+  if (d.highlight) { S.highlight = d.highlight; return render(true); }
+  if (d.haptics !== undefined) { S.haptics = !S.haptics; return render(true); }
+  if (d.toast) return toast(d.toast);
+  if (d.adj) { S.adjust = d.adj; S.shift = 0; S.end = null; return render(true); }
+  if (d.exp) { S.exp = d.exp; return render(true); }
+  if (d.use !== undefined || d.autonudge !== undefined) return applySmallest();
+  if (d.switchSide !== undefined) { S.adjust = S.adjust==='fg'?'bg':'fg'; S.shift = 0; S.end = null; render(true); return; }
+  if (d.reset !== undefined) { S.shift = 0; S.end = null; return render(true); }
+  if (d.fixall !== undefined) return copyText(fixAllText());
+  if (d.copy !== undefined) return copyText($('#codeOut').textContent);
 });
-document.addEventListener('input', e => { if (e.target.id==='nudge') { S.shift = e.target.value/100; updatePair(); } });
-document.addEventListener('keydown', e => { if (e.key==='Escape' && S.scene==='pair') { S.scene='audit'; S.sel=null; render(true); } });
+document.addEventListener('pointermove', e => { if (S.pick) placeLoupe(e); });
+document.addEventListener('pointerdown', e => {
+  if (!S.pick || (e.target.closest && e.target.closest('button'))) return;
+  const hit = document.elementFromPoint(e.clientX, e.clientY);
+  if (!hit || !hit.closest('.shot, .viewfinder, .shotwrap')) return;
+  finishPick(sampleAt(e.clientX, e.clientY));
+});
+document.addEventListener('change', e => {
+  if (e.target.id==='addr') S.url = e.target.value.trim() || S.url;
+  if (e.target.matches('[data-large]')) { S.large = e.target.checked; S.shift = 0; S.end = null; render(true); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id==='zoom') {
+    S.zoom = Number(e.target.value);
+    const lab = document.querySelector('.zoom-read');
+    if (lab) lab.textContent = S.zoom.toFixed(1) + 'x';
+    return;
+  }
+  if (e.target.id!=='nudge') return;
+  const p = currentPair();
+  if (p && !S.end) { const st = pairState(p); S.end = st.fix ? st.fix.end : '#000000'; }
+  S.shift = e.target.value/100; updatePair();
+});
+document.addEventListener('keydown', e => {
+  if (e.key!=='Escape') return;
+  if (S.pick) { S.pick = null; render(true); return; }
+  if (S.scene==='pair') { S.scene = S.auditScene || 'audit'; S.sel = null; S.manualTitle = null; S.customPair = null; render(true); }
+});
 window.addEventListener('resize', () => render(true));
 render(false);
 </script>
