@@ -399,8 +399,8 @@ const SCENES = [
   ['share','Share extension','The extension downsamples, saves to the App Group, and does not analyze. Done does not open the app. The audit runs the next time A11y Snap is in the foreground.'],
   ['camera','Camera','Always dark. A full-bleed viewfinder, a round shutter, Cancel, and a thumbnail. The estimate note sits on the picture.'],
   ['noperm','Camera off','Permission denied. Open Settings, or import a photo instead.'],
-  ['audit','Image audit','Outlines are not color alone. Add a pair, Report, and Share sit in a translucent bottom bar, a stand-in for iOS 26 glass.'],
-  ['nothing','Nothing found','Text detection found nothing. Add a pair starts the two-tap sample.'],
+  ['audit','Image audit','Outlines are not color alone. Check colors, Report, and Share sit in a translucent bottom bar, a stand-in for iOS 26 glass.'],
+  ['nothing','Nothing found','Text detection found nothing. Check colors starts the two-tap sample.'],
   ['gradient','Gradient photo','Tap the light end, then the dark end. The worse ratio is the result. A photo is an estimate.'],
   ['quota','Quota empty','0 of 10. This check stays. Import, the shutter, and a new scan stop here.'],
   ['pair','Pair detail','Use sits under the sample and applies the smallest fix in place. Reset is beside it. The slider is the fine-tune.'],
@@ -467,7 +467,7 @@ function glassBar(){
   if (S.pick || !['audit','nothing','gradient','quota'].includes(S.scene)) return '';
   const shareMsg = S.source==='photo' ? 'PNG shared. Estimate: ratios are what the camera recorded.' : 'PNG with overlays ready to share';
   const report = (S.scene==='audit' || S.scene==='quota') ? '<button class="btn sm" data-report>Report</button>' : '';
-  return `<div class="glassbar" aria-label="Audit actions"><button class="btn sm" data-add>${ic('scan')} Add a pair</button>${report}<button class="btn sm" data-toast="${shareMsg}">${ic('share')} Share</button><span class="sr">Translucent bar approximates iOS 26 glass.</span></div>`;
+  return `<div class="glassbar" aria-label="Audit actions"><button class="btn sm" data-add>${ic('scan')} Check colors</button>${report}<button class="btn sm" data-toast="${shareMsg}">${ic('share')} Share</button><span class="sr">Translucent bar approximates iOS 26 glass.</span></div>`;
 }
 function pairList(list){
   return `<div class="card" style="padding:4px 14px">${list.map(p=>`<button class="row" style="width:100%;background:none;border:0;text-align:left;color:inherit" data-pair="${p.id}">
